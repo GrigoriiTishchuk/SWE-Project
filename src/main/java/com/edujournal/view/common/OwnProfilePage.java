@@ -165,13 +165,10 @@ public class OwnProfilePage extends BorderPane {
         final Student finalStudent = student;
         final TextField finalDob = dobField;
 
-        cancelEditing(
-                editableFields,
-                originals,
-                editSaveBtn,
-                cancelBtn
-        );
-        editing[0] = false;
+        cancelBtn.setOnAction(e -> {
+            cancelEditing(editableFields, originals, editSaveBtn, cancelBtn);
+            editing[0] = false;
+        });
 
         editSaveBtn.setOnAction(e -> {
             if (!editing[0]) {
@@ -283,6 +280,89 @@ public class OwnProfilePage extends BorderPane {
         card.setPadding(new Insets(24));
         card.getStyleClass().add("card");
         return card;
+    }
+
+    private TextField addStudentFields(VBox form, Student student, List<TextField> editableFields) {
+        TextField studentNumber = createField(student.getStudentNumber());
+        TextField dobField = createField(student.getDateOfBirth() != null ? student.getDateOfBirth().toString() : "");
+        editableFields.add(dobField);
+
+        String groupName = "-";
+        if (student.getAcademicGroupId() != null) {
+            AcademicGroup group = new AcademicGroupService().findById(student.getAcademicGroupId());
+            if (group != null) groupName = group.getName();
+        }
+        TextField groupField = createField(groupName);
+
+        form.getChildren().addAll(
+                row(LocalizationManager.get("studentNumber"), studentNumber),
+                row(LocalizationManager.get("dateOfBirth"), dobField),
+                row(LocalizationManager.get("group"), groupField)
+        );
+        return dobField;
+    }
+
+    private LocalDate parseDateOfBirth(Role role, Student student, TextField dobField) {
+        if (role != Role.STUDENT || student == null || dobField == null) return null;
+        String dob = dobField.getText().trim();
+        if (dob.isEmpty()) return null;
+        try {
+            return LocalDate.parse(dob);
+        } catch (DateTimeParseException ex) {
+            new Alert(Alert.AlertType.WARNING, "Invalid date of birth. Use yyyy-MM-dd.").showAndWait();
+            return null;
+        }
+    }
+
+    private void updateUser(User user, TextField firstName, TextField lastName,
+                            TextField username, TextField email, TextField phone) {
+        user.setFirstName(firstName.getText().trim());
+        user.setLastName(lastName.getText().trim());
+        user.setUsername(username.getText().trim());
+        user.setEmail(email.getText().trim());
+        user.setPhone(phone.getText().trim());
+        new UserService().update(user);
+
+        UserDTO session = UserSession.getInstance().getCurrentUser();
+        session.setFirstName(user.getFirstName());
+        session.setLastName(user.getLastName());
+        session.setUsername(user.getUsername());
+        session.setEmail(user.getEmail());
+        session.setPhone(user.getPhone());
+    }
+
+    private void enableEditing(List<TextField> editableFields, Map<TextField, String> originals,
+                               Button editSaveBtn, Button cancelBtn) {
+        for (TextField tf : editableFields) {
+            originals.put(tf, tf.getText());
+            tf.setEditable(true);
+            tf.setStyle(LIGHT_INPUT);
+        }
+        editSaveBtn.setText(LocalizationManager.get("saveChanges"));
+        cancelBtn.setVisible(true);
+        cancelBtn.setManaged(true);
+    }
+
+    private void disableEditing(List<TextField> editableFields, Button editSaveBtn, Button cancelBtn) {
+        for (TextField tf : editableFields) {
+            tf.setEditable(false);
+            tf.setStyle(READONLY_INPUT);
+        }
+        editSaveBtn.setText(LocalizationManager.get("edit"));
+        cancelBtn.setVisible(false);
+        cancelBtn.setManaged(false);
+    }
+
+    private void cancelEditing(List<TextField> editableFields, Map<TextField, String> originals,
+                               Button editSaveBtn, Button cancelBtn) {
+        for (TextField tf : editableFields) {
+            tf.setText(originals.getOrDefault(tf, tf.getText()));
+            tf.setEditable(false);
+            tf.setStyle(READONLY_INPUT);
+        }
+        editSaveBtn.setText(LocalizationManager.get("edit"));
+        cancelBtn.setVisible(false);
+        cancelBtn.setManaged(false);
     }
 
     private TextField createField(String value) {
