@@ -367,7 +367,7 @@ Focus: understanding the project and planning the work for upcoming sprints.
 ### Sprint 7 - Functional and Non-functional Testing
 
 - Created and executed a comprehensive test plan covering functional, localization, usability, performance, security, and CI/CD testing.
-- Executed 392 automated unit tests using Maven and JUnit, with all tests passing.
+- Executed 403 automated unit tests using Maven and JUnit, with all tests passing.
 - Achieved 95% instruction coverage and 87% branch coverage using JaCoCo.
 - Identified and fixed eight functional defects (BT-01 to BT-08).
 - Conducted heuristic evaluation based on Nielsen's 10 Usability Heuristics, identifying 12 findings and fixing seven.
