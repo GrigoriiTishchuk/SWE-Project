@@ -84,6 +84,8 @@ pipeline {
                                 -Dsonar.host.url=http://localhost:9000 ^
                                 -Dsonar.java.binaries=target/classes ^
                                 -Dsonar.token=%SONAR_TOKEN%
+                                -Dsonar.cpd.exclusions=src/test/** ^
+                                -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
                             """
                         }
                     }
