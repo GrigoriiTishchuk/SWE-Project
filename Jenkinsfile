@@ -19,7 +19,7 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                git branch: 'main', url: 'https://github.com/GrigoriiTishchuk/SWE-Project.git'
+                git branch: 'grigorii-sprint-7', url: 'https://github.com/GrigoriiTishchuk/SWE-Project.git'
             }
         }
 
