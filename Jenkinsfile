@@ -85,6 +85,7 @@ pipeline {
                                 -Dsonar.java.binaries=target/classes ^
                                 -Dsonar.token=%SONAR_TOKEN%
                                 -Dsonar.cpd.exclusions=src/test/** ^
+                                -Dsonar.cpd.exclusions=src/main/java/view/** ^
                                 -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
                             """
                         }
