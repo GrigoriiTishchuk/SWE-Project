@@ -83,9 +83,9 @@ pipeline {
                                 -Dsonar.projectName=EduJournal ^
                                 -Dsonar.host.url=http://localhost:9000 ^
                                 -Dsonar.java.binaries=target/classes ^
-                                -Dsonar.token=%SONAR_TOKEN%
+                                -Dsonar.token=%SONAR_TOKEN% ^
                                 -Dsonar.cpd.exclusions=src/test/** ^
-                                -Dsonar.exclusions=src/main/java/com/edujournal/view/** ^
+                                -Dsonar.coverage.exclusions=src/main/java/com/edujournal/view/** ^
                                 -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
                             """
                         }
