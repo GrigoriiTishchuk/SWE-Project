@@ -26,7 +26,7 @@ Additional activities included unit testing, code coverage measurement, performa
 - Final unit testing was performed using Maven and JUnit. A total of 403 tests were executed with 0 failures, 0 errors, and 0 skipped tests. The Maven build completed successfully.
 - Code coverage was measured using JaCoCo, achieving 95% instruction coverage and 87% branch coverage. The utility package achieved 100% instruction coverage and 99% branch coverage.
 - Functional testing was performed across Admin, Teacher, and Student workflows, including authentication, role-based access control, grade calculations, report generation, profile management, and multilingual functionality.
-- Eight functional defects (BT-01 to BT-08) were identified and fixed during functional testing, covering teacher management, course details, grade calculations, assessment editing, profile management, grade editing, and password reset functionality.
+- Ten functional defects (BUG-01 to BUG-10) were identified and fixed during functional testing, covering teacher management, course details, grade calculations, assessment editing, profile management, grade editing, password reset functionality, and security.
 - A heuristic evaluation was conducted based on Nielsen's 10 Usability Heuristics. A total of 12 usability findings were identified, and seven were fixed during the sprint. The remaining five findings were documented with recommendations for future improvements.
 - User Acceptance Testing (UAT) was conducted by four team members across ten test scenarios. Each team member evaluated all ten scenarios, resulting in 40 test executions. All 40 reported executions passed, achieving a 100% pass rate.
 - Performance benchmarking was performed using JMH to measure the execution times of assessment addition, course addition, grade addition, login operations, student data loading, student list retrieval, and teacher list retrieval.
@@ -84,16 +84,18 @@ Additional activities included unit testing, code coverage measurement, performa
 - Documented functional test results and identified defects.
 
 
-| ID    | Issue | Severity | Status | Assigned To | Evidence                                                  |
-|-------|---|---|---|---|-----------------------------------------------------------|
-| BT-01 | Teacher Phone Number Cannot Be Edited | Low | Fixed | Olena Petrova | <img src="../../screenshots/BT_01_fixed.png" width="200"> |
-| BT-02 | Course Start and End Dates Not Displayed | Low | Fixed | Olena Petrova | <img src="../../screenshots/BT_02_fixed.png" width="200"> |
-| BT-03 | Final grade column shows "–" with no explanation; invalid grade map size check causes calculation crash | Medium | Fixed | Maria Kuznetsova | <img src="../../screenshots/BT_03_fixed.png" width="200"> |
-| BT-04 | Assessment position change is ignored when editing an existing assessment | Medium | Fixed | Maria Kuznetsova | <img src="../../screenshots/BT_04_fixed.png" width="200"> |
-| BT-05 | No Cancel button available when editing Own Profile — user cannot discard changes | Low | Fixed | Maria Kuznetsova | <img src="../../screenshots/BT_05_fixed.png" width="200"> |
-| BT-06 | No Cancel button available when editing grades in the Grades Tab — teacher cannot discard changes without saving | Low | Fixed | Maria Kuznetsova | <img src="../../screenshots/BT_06_fixed.png" width="200"> |
-| BT-07 | After entering an invalid grade, the edit mode closes automatically — the teacher has to click Edit again to fix the value | Medium | Fixed | Maria Kuznetsova | <img src="../../screenshots/BT_07_fixed.png" width="200"> |
-| BT-08 | Any user could reset any other user's password from the login screen without identity verification | Major (3) | Fixed | Maria Kuznetsova | <img src="../../screenshots/BT_08_fixed.png" width="200"> |
+| ID | Type | Description | Severity | Status | Fix Implemented | Evidence |
+|---|---|---|---|---|---|---|
+| BUG-01 | Functional | Teacher edit form did not include a phone number field — teacher phone could not be updated, unlike the equivalent student form | Low | Fixed | Added a phone number TextField to the teacher edit form in AdminTeacherController. The field was already implemented for student editing but was missing from the teacher edit dialog. | <img src="../../screenshots/BT_01_fixed.png" width="200"> |
+| BUG-02 | Functional | Course details view did not display start and end dates despite this data existing in the database | Low | Fixed | Updated CourseController to render startDate and endDate fields in the course details view. The values were already persisted in the database but were not bound to any UI element. | <img src="../../screenshots/BT_02_fixed.png" width="200"> |
+| BUG-03 | Security | Forgot Password on the login screen allowed any user to reset any other account's password by entering only a username — no identity verification required | High | Fixed | (1) Removed the Forgot Password input form from the login screen; it now shows a contact-admin info alert. (2) Added a Change Password card to Own Profile requiring current-password verification via BCrypt before accepting a new password. (3) Added a Reset Password button to the Admin panel (Student and Teacher Management) with a confirmation dialog — only administrators can perform this action. | <img src="../../screenshots/BT_08_fixed.png" width="200"> |
+| BUG-04 | Usability | Editing an existing assessment did not apply a position change — the position field was visible and pre-filled in the edit form but its value was silently ignored on save | Medium | Fixed | Updated the assessment update logic to read the selected position value from the edit form and reorder the assessment list accordingly when saving. | <img src="../../screenshots/BT_04_fixed.png" width="200"> |
+| BUG-05 | Usability | Final grade column in the teacher gradebook showed a dash with no explanation when assessment grades were incomplete — teachers did not know what action was required | Low | Fixed | Added a tooltip to the final grade dash cell: 'Final grade will appear once all assessment grades are filled in.' The tooltip appears on hover and is localized in all five supported languages. | <img src="../../screenshots/BT_03_fixed.png" width="200"> |
+| BUG-06 | Usability | Final grade column in the student report showed a dash with no explanation — students did not know why the grade was absent | Low | Fixed | Applied the same tooltip fix to the student report page, consistent with the teacher gradebook fix. | <img src="../../screenshots/BUG_06_fixed.png" width="200"> |
+| BUG-07 | Usability | Own Profile edit mode had no Cancel button — users could not discard unsaved changes without navigating away from the page | Low | Fixed | Added a Cancel button to OwnProfilePage that restores all original field values and exits edit mode without saving any changes. | <img src="../../screenshots/BT_05_fixed.png" width="200"> |
+| BUG-08 | Usability | Teacher gradebook grade editing had no Cancel button — teachers could not discard unsaved grade changes | Low | Fixed | Added a Cancel button to the grade editing mode in the gradebook that restores the original grade values and exits edit mode. | <img src="../../screenshots/BT_06_fixed.png" width="200"> |
+| BUG-09 | Usability | Submitting an invalid grade showed a validation alert and then exited edit mode — the teacher had to re-enter edit mode to correct the value, losing other grades entered in the same session | Medium | Fixed | Updated grade validation to keep the form in edit mode when an error occurs. The alert is shown but edit mode remains active so the teacher can correct the invalid value and continue without losing other changes. | <img src="../../screenshots/BT_07_fixed.png" width="200"> |
+| BUG-10 | Functional | Final grade calculation crashed with IllegalArgumentException when a student had fewer grades recorded than the total number of assessments — caused by using studentGrades.size() < colCount as the completeness check, which passes when grades exist for wrong assessment IDs | High | Fixed | Replaced the size-based check in GradesTab.computeFinalGrade with a loop over each assessment that calls gradeMap.get(a.getId()) — returns the em dash immediately if any specific assessment grade is missing or null, preventing the mismatched arrays from reaching GradeCalculator.calculateWeightedAverage. | <img src="../../screenshots/BUG_10_fixed.png" width="200"> |
 
 All defects were addressed, and their status was updated to Fixed in the issue tracking documentation.
 
@@ -171,7 +173,7 @@ width="600">
 
 - Documented functional test results and identified defects.
 - Maintained an issue tracking table containing issue IDs, descriptions, severity levels, assigned team members, and resolution statuses.
-- Updated all eight functional defect records (BT-01 to BT-08) to Fixed after implementing the corresponding corrections.
+- Updated all ten functional defect records (BUG-01 to BUG-10) to Fixed after implementing the corresponding corrections.
 - Recorded heuristic evaluation findings, severity levels, and recommendations.
 - Documented UAT results and tester observations.
 - Recorded performance benchmark measurements.
@@ -197,7 +199,7 @@ The review focused on demonstrating the following:
 - Execution of the automated test suite and successful Maven build.
 - JaCoCo code coverage results.
 - Main application workflows for Admin, Teacher, and Student roles.
-- Corrections implemented for the eight functional defects.
+- Corrections implemented for the ten functional defects.
 - Usability improvements identified and implemented during the heuristic evaluation.
 - UAT results and the overall test execution summary.
 - JMH performance benchmark results for key application operations.
