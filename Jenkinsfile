@@ -77,10 +77,10 @@ pipeline {
                         withSonarQubeEnv("${env.SONARQUBE_SERVER}") {
                             bat """
                                 mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar ^
-                                -Dsonar.projectKey=BMI_CL ^
+                                -Dsonar.projectKey=EduJournal ^
                                 -Dsonar.sources=src/main ^
                                 -Dsonar.tests=src/test ^
-                                -Dsonar.projectName=BMI_CL ^
+                                -Dsonar.projectName=EduJournal ^
                                 -Dsonar.host.url=http://localhost:9000 ^
                                 -Dsonar.java.binaries=target/classes ^
                                 -Dsonar.token=%SONAR_TOKEN%
