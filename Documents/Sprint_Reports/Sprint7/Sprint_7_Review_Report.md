@@ -26,16 +26,16 @@ Additional activities included unit testing, code coverage measurement, performa
 - Final unit testing was performed using Maven and JUnit. A total of 392 tests were executed with 0 failures, 0 errors, and 0 skipped tests. The Maven build completed successfully.
 - Code coverage was measured using JaCoCo, achieving 95% instruction coverage and 87% branch coverage. The utility package achieved 100% instruction coverage and 99% branch coverage.
 - Functional testing was performed across Admin, Teacher, and Student workflows, including authentication, role-based access control, grade calculations, report generation, profile management, and multilingual functionality.
-- Two functional defects identified during testing were fixed:
-  - FT-01: Teacher phone number editing was implemented in the teacher management workflow.
-  - FT-02: Course start and end dates were added to the course details view.
-- A heuristic evaluation was conducted based on Nielsen's 10 Usability Heuristics. A total of 12 usability findings were identified, and six were fixed during the sprint. The remaining six findings were documented with recommendations for future improvements.
+- Eight functional defects (BT-01 to BT-08) were identified and fixed during functional testing, covering teacher management, course details, grade calculations, assessment editing, profile management, grade editing, and password reset functionality.
+- A heuristic evaluation was conducted based on Nielsen's 10 Usability Heuristics. A total of 12 usability findings were identified, and seven were fixed during the sprint. The remaining five findings were documented with recommendations for future improvements.
 - User Acceptance Testing (UAT) was conducted by four team members across ten test scenarios. Each team member evaluated all ten scenarios, resulting in 40 test executions. All 40 reported executions passed, achieving a 100% pass rate.
 - Performance benchmarking was performed using JMH to measure the execution times of assessment addition, course addition, grade addition, login operations, student data loading, student list retrieval, and teacher list retrieval.
 - The measured benchmark results showed average execution times ranging from 0.082 ms/op to 55.233 ms/op across the tested operations.
 - Multilingual functionality was evaluated in English, Russian, Turkish, and Arabic. Arabic right-to-left layout and UTF-8 character handling were also verified.
 - Functional and usability findings were documented, including their severity, status, and recommendations, providing a clear overview of resolved issues and remaining improvement opportunities.
 - Overall, the reported testing activities confirmed that the main EduJournal workflows operated successfully during the sprint, while identified issues and recommendations were documented for further quality improvement.
+- SonarQube analysis was performed to evaluate code quality, maintainability, code smells, bugs, and potential vulnerabilities.
+- The Jenkins CI/CD pipeline completed successfully, confirming the automated build and test execution process.
 
 ---
 
@@ -68,6 +68,8 @@ Additional activities included unit testing, code coverage measurement, performa
 - Reviewed mapper, service, and DAO tests to improve test coverage and verify application behavior.
 - Executed database-related DAO CRUD tests to validate data access operations.
 
+<img src="../../screenshots/JaCoCo_Coverage_Report.png" width="600">
+
 ### 3.3 Functional Testing
 
 - Tested the main application workflows for Admin, Teacher, and Student roles.
@@ -81,7 +83,6 @@ Additional activities included unit testing, code coverage measurement, performa
 - Tested Arabic right-to-left layout, Unicode support, UTF-8 encoding, and language preference persistence.
 - Documented functional test results and identified defects.
 
-Two functional defects were identified and fixed during the sprint:
 
 | ID    | Issue | Severity | Status | Assigned To | Evidence                                                  |
 |-------|---|---|---|---|-----------------------------------------------------------|
@@ -102,15 +103,15 @@ All defects were addressed, and their status was updated to Fixed in the issue t
 - Evaluated 13 application screens covering Admin, Teacher, Student, and shared workflows.
 - Identified and documented 12 usability findings.
 - Assigned severity levels and recommendations to each finding.
-- Fixed six usability issues during Sprint 7:
+- Fixed seven usability issues during Sprint 7:
+  - HE-04: Stronger identity verification in the password reset workflow.
   - HE-07: Explanation of incomplete final grades.
   - HE-08: Assessment position update functionality.
   - HE-09: Cancel action for profile editing.
   - HE-10: Explanation of incomplete grades on student reports.
   - HE-11: Cancel action for grade editing.
   - HE-12: Improved validation error handling during grade editing.
-- Documented the remaining six findings as open issues for future improvements.
-- Identified the password reset workflow (HE-04) as a security-related concern requiring stronger identity verification.
+- Documented the remaining five findings as open issues for future improvements.
 
 ### 3.5 User Acceptance Testing (UAT)
 
@@ -146,18 +147,38 @@ The benchmark results are summarized below:
 - Login operations showed similar average execution times across Admin, Student, and Teacher roles.
 - The benchmark results were recorded as part of the Sprint 7 performance testing documentation.
 
-### 3.7 Testing Documentation and Issue Tracking
+### 3.7 SonarQube Analysis
+
+- Conducted SonarQube analysis to evaluate code quality, maintainability, and technical debt.
+- Reviewed SonarQube reports for code smells, bugs, vulnerabilities, and code coverage.
+
+<img src="../../screenshots/SonarQube_Report.png" width="600">
+
+### 3.8 CI/CD Pipeline Verification (Jenkins)
+
+- Reviewed the Jenkins CI/CD pipeline configuration and execution.
+- Examined the automated build process and pipeline execution results.
+- Verified the execution status of the automated build and test stages.
+- Reviewed the pipeline output to identify potential build or test execution issues.
+
+**Jenkins Pipeline Execution Report:**
+
+<img src="../../screenshots/Jenkins_Report.png"
+alt="Jenkins CI/CD Pipeline Execution Report"
+width="600">
+
+### 3.9 Testing Documentation and Issue Tracking
 
 - Documented functional test results and identified defects.
 - Maintained an issue tracking table containing issue IDs, descriptions, severity levels, assigned team members, and resolution statuses.
-- Updated FT-01 and FT-02 to Fixed after implementing the corresponding corrections.
+- Updated all eight functional defect records (BT-01 to BT-08) to Fixed after implementing the corresponding corrections.
 - Recorded heuristic evaluation findings, severity levels, and recommendations.
 - Documented UAT results and tester observations.
 - Recorded performance benchmark measurements.
 - Distinguished resolved defects from remaining usability issues and future improvement recommendations.
 - Prepared testing documentation to support final sprint evaluation and reporting.
 
-### 3.8 Localization and Compatibility Testing
+### 3.10 Localization and Compatibility Testing
 
 - Verified application localization across English, Russian, Turkish, and Arabic.
 - Tested UTF-8 encoding and special character handling.
@@ -181,6 +202,8 @@ The review focused on demonstrating the following:
 - UAT results and the overall test execution summary.
 - JMH performance benchmark results for key application operations.
 - Multilingual functionality, including Arabic right-to-left layout and UTF-8 support.
+- SonarQube code quality analysis results, including maintainability, code smells, bugs, and vulnerability reports.
+- Jenkins CI/CD pipeline execution and automated build verification results.
 
 The team also reviewed the documented defects, usability findings, and recommendations for future improvements.
 
@@ -203,7 +226,6 @@ The review provided an overview of the application's tested functionality and th
 
 - Additional automated tests could be added for JavaFX UI components to improve test coverage.
 - Some usability issues identified during heuristic evaluation remain open and require further attention.
-- The password recovery process needs stronger identity verification.
 - More extensive performance testing with larger datasets would help validate system performance under realistic conditions.
 - Test documentation and issue tracking could be further improved to make future testing activities easier to follow.
 
@@ -217,12 +239,12 @@ The team held regular stand-up meetings to discuss sprint progress, coordinate t
 
 ## 8. Team Contributions
 
-| Team Member Name | Assigned Tasks                                                                   | Time Spent (hrs) | In-class tasks |
-| :--- |:---------------------------------------------------------------------------------|:----------------:| :---: |
-| **Olena Petrova** |                                                                                  |                  | Submitted |
-| **Maria Kuznetsova** |                                                                                  |                  | Submitted |
-| **Bayram Erdogan**<br>*(Scrum Master)* | Sprint coordination, documentation, sprint reporting, backlog management.        |     18h 45m      | Submitted |
-| **Grigorii Tishchuk** |                                                                                  |                  | Submitted |
+| Team Member Name | Assigned Tasks                                                                                                                                                                     | Time Spent (hrs) | In-class tasks |
+| :--- |:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:----------------:| :---: |
+| **Olena Petrova** | Perform Unit Testing, Perform Functional Testing, SonarQube Code Quality Analysis, Pr review                                                                                       |    20h 45 min    | Submitted |
+| **Maria Kuznetsova** | Consolidated info and created final heuristic evaluation and UAT reports, fixed usability bugs, implemented role-specific dashboard backgrounds and password security improvements |    23h 30 min    | Submitted |
+| **Bayram Erdogan**<br>*(Scrum Master)* | Sprint coordination, documentation, sprint reporting, backlog management.                                                                                                          |    18h 45 min    | Submitted |
+| **Grigorii Tishchuk** | Jenkins CI/CD and Docker Deployment, SonarQube Code Quality Analysis                                                                                                               |    10h 30min     | Submitted |
 
 ## 9. Submission Summary
 
@@ -231,10 +253,13 @@ The team held regular stand-up meetings to discuss sprint progress, coordinate t
 | **Sprint 7 Review Report** | Submitted |
 | **Sprint 7 Test Plan** | Submitted |
 | **Unit Testing Results** | Submitted |
+| **JaCoCo Code Coverage Report** | Submitted |
+| **SonarQube Analysis Report** | Submitted |
+| **Jenkins CI/CD Pipeline Report** | Submitted |
 | **Functional Testing Report** | Submitted |
 | **Bug and Issue Tracking Table** | Submitted |
 | **Heuristic Evaluation Report** | Submitted |
 | **User Acceptance Testing (UAT) Report** | Submitted |
-| **Performance Benchmark Results** | Submitted |
+| **Performance Benchmark Results (JMH)** | Submitted |
 | **Product/Sprint Backlog Update (Trello)** | Updated |
 | **GitHub Repository Update** | Updated |

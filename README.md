@@ -98,6 +98,7 @@ The project will be successful if the gradebook system is completed on time, mee
 - Jenkins - CI/CD pipeline
 - Docker - containerization (MariaDB and application image)
 - Kubernetes - orchestration (deploying the MariaDB container)
+- SonarQube - static code analysis and code quality monitoring
 
 #### Other Tools & Libraries
 - GitHub - version control
@@ -365,11 +366,24 @@ Focus: understanding the project and planning the work for upcoming sprints.
 
 ### Sprint 7 - Functional and Non-functional Testing
 
-- Created a test plan covering functional, localization, usability, performance, security, CI/CD, SonarQube, and Docker validation.
-- Defined test environments, data, entry/exit criteria, defect tracking fields, evidence requirements, and functional test scenarios.
+- Created and executed a comprehensive test plan covering functional, localization, usability, performance, security, and CI/CD testing.
+- Executed 392 automated unit tests using Maven and JUnit, with all tests passing.
+- Achieved 95% instruction coverage and 87% branch coverage using JaCoCo.
+- Identified and fixed eight functional defects (BT-01 to BT-08).
+- Conducted heuristic evaluation based on Nielsen's 10 Usability Heuristics, identifying 12 findings and fixing seven.
+- Completed User Acceptance Testing with 40 successful test executions and a 100% pass rate.
+- Conducted performance benchmarking using JMH.
+- Performed static code quality analysis using SonarQube.
+- Verified the Jenkins CI/CD pipeline, including automated build and test execution.
+- Tested multilingual functionality in English, Russian, Turkish, and Arabic, including Arabic RTL support.
 
 🔗 [Sprint 7 Planning Report](Documents/Sprint_Reports/Sprint7/Sprint_7_Planning_Report.md)
 🔗 [Sprint 7 Test Plan](Documents/Sprint_Reports/Sprint7/Sprint_7_Test_Plan.md)
+🔗 [Sprint 7 Review Report](Documents/Sprint_Reports/Sprint7/Sprint_7_Review_Report.md)
+🔗 [Sprint 7 Bug Report](Documents/Reports/Sprint_7_Bug_Tracking.md)
+🔗 [Sprint_7_Heuristic_Evaluation](Documents/Reports/Sprint_7_Heuristic_Evaluation.md)
+🔗 [Sprint_7_Performans_Test](Documents/Reports/Sprint_7_Performans_Test.md)
+🔗 [Sprint_7_UAT_Summary](Documents/Reports/Sprint_7_UAT_Summary.md)
 
 ## Documentation
 
