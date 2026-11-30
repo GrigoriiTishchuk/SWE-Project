@@ -78,8 +78,8 @@ pipeline {
                             bat """
                                 mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar ^
                                 -Dsonar.projectKey=EduJournal ^
-                                -Dsonar.sources=src/main ^
-                                -Dsonar.tests=src/test ^
+                                -Dsonar.sources=src/main/java ^
+                                -Dsonar.tests=src/test/java ^
                                 -Dsonar.projectName=EduJournal ^
                                 -Dsonar.host.url=http://localhost:9000 ^
                                 -Dsonar.java.binaries=target/classes ^
