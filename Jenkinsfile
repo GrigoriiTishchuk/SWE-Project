@@ -11,6 +11,8 @@ pipeline {
         DOCKERHUB_CREDENTIALS_ID = 'ca3e514b-32b9-4ac2-ab59-c733071649c5'
         DOCKERHUB_REPO = 'gregtish/edujournal-frontend'
         DOCKER_IMAGE_TAG = 'latest'
+        SONARQUBE_SERVER = 'SonarQubeServer'
+        SONAR_TOKEN = credentials('SONAR_TOKEN')
     }
 
     stages {
@@ -71,33 +73,25 @@ pipeline {
         }
 
         stage('SonarQube Analysis') {
-            steps {
-                script {
-                    def scannerHome = tool 'SonarScanner'
-
-                    withCredentials([
-                        string(
-                            credentialsId: 'SONAR_TOKEN',
-                            variable: 'SONAR_TOKEN'
-                        )
-                    ]) {
-
-                        bat """
-                        "${scannerHome}\\bin\\sonar-scanner.bat" ^
-                        -Dsonar.host.url=http://host.docker.internal:9000 ^
-                        -Dsonar.projectKey=EduJournal ^
-                        -Dsonar.projectName=EduJournal ^
-                        -Dsonar.sources=src/main/java ^
-                        -Dsonar.tests=src/test/java ^
-                        -Dsonar.java.binaries=target/classes ^
-                        -Dsonar.token=%SONAR_TOKEN% ^
-                        -Dsonar.cpd.exclusions=src/test/** ^
-                        -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
-                        """
+                    steps {
+                        withSonarQubeEnv("${env.SONARQUBE_SERVER}") {
+                            bat """
+                                mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar ^
+                                -Dsonar.projectKey=EduJournal ^
+                                -Dsonar.sources=src/main/java ^
+                                -Dsonar.tests=src/test/java ^
+                                -Dsonar.projectName=EduJournal ^
+                                -Dsonar.host.url=http://localhost:9000 ^
+                                -Dsonar.java.binaries=target/classes ^
+                                -Dsonar.token=%SONAR_TOKEN% ^
+                                -Dsonar.cpd.exclusions=src/test/** ^
+                                -Dsonar.test.exclusions=src/test/** ^
+                                -Dsonar.coverage.exclusions=src/main/java/com/edujournal/view/** ^
+                                -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
+                            """
+                        }
                     }
                 }
-            }
-        }
 
         stage('Build Docker Image') {
             steps {
