@@ -23,7 +23,7 @@ Additional activities included unit testing, code coverage measurement, performa
 
 - Sprint 7 focused on comprehensive functional and non-functional testing of the EduJournal application to evaluate system stability, usability, performance, and overall software quality.
 - A detailed Sprint 7 Test Plan was prepared, defining testing objectives, scope, resources, test environment, test approach, acceptance criteria, and functional test scenarios.
-- Final unit testing was performed using Maven and JUnit. A total of 392 tests were executed with 0 failures, 0 errors, and 0 skipped tests. The Maven build completed successfully.
+- Final unit testing was performed using Maven and JUnit. A total of 403 tests were executed with 0 failures, 0 errors, and 0 skipped tests. The Maven build completed successfully.
 - Code coverage was measured using JaCoCo, achieving 95% instruction coverage and 87% branch coverage. The utility package achieved 100% instruction coverage and 99% branch coverage.
 - Functional testing was performed across Admin, Teacher, and Student workflows, including authentication, role-based access control, grade calculations, report generation, profile management, and multilingual functionality.
 - Eight functional defects (BT-01 to BT-08) were identified and fixed during functional testing, covering teacher management, course details, grade calculations, assessment editing, profile management, grade editing, and password reset functionality.
@@ -53,7 +53,7 @@ Additional activities included unit testing, code coverage measurement, performa
 ### 3.2 Unit Testing and Code Coverage
 
 - Executed the final automated test suite using Maven and JUnit.
-- Completed 392 test executions with:
+- Completed 403 test executions with:
   - 0 failures
   - 0 errors
   - 0 skipped tests
@@ -214,7 +214,7 @@ The review provided an overview of the application's tested functionality and th
 ## 5. What Went Well
 
 - The prepared test plan provided a clear structure for functional and non-functional testing.
-- Automated testing was successful, with all 392 tests passing and no failures or errors.
+- Automated testing was successful, with all 403 tests passing and no failures or errors.
 - Code coverage results provided useful insight into the application's test coverage.
 - Functional testing helped identify issues, and all reported functional defects were fixed.
 - Heuristic evaluation and UAT helped identify usability improvements and validate the main application workflows.
