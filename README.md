@@ -1,240 +1,341 @@
-# EduJournal - Teacher's Gradebook and Report Card System
-
-A Java-based desktop application that helps teachers manage student academic records - recording marks, calculating averages and weighted grades, and generating report cards - instead of doing it manually on paper or in scattered tools. Teachers enter and manage grades, admins manage courses and accounts, and students can view (but not edit) their own grades and report cards.
-
-Course: Software Engineering Project 1 (SEP1) · Team: **Lucky7**
-
----
-
-## Demo
+# EduJournal — Teacher's Gradebook & Report Card System
 
 [![Demo – click to watch](https://img.shields.io/badge/▶%20Watch%20Demo-blue?style=for-the-badge)](https://github.com/user-attachments/assets/76eb1713-3c7f-47b5-8c9c-df7d5a7a4d88)
 
 ---
 
-## 1. Project Overview & Objectives
+## 1. Project Title & Overview
+
+**EduJournal** is a Java/JavaFX desktop application that helps teachers manage student academic records — recording grades, calculating weighted averages, and generating PDF and CSV report cards — instead of doing it manually on paper or in scattered tools. Administrators manage users, groups, and courses; teachers enter and manage grades; students view their own results and report cards.
+
+| | |
+|---|---|
+| **Project name** | EduJournal — Teacher's Gradebook & Report Card System |
+| **Problem solved** | Manual, error-prone paper-based grade management |
+| **Target users** | Administrators, Teachers, Students |
+| **Main technologies** | Java 21, JavaFX 21, Hibernate 6, MariaDB, Jenkins, Docker, SonarQube |
+| **Duration** | 8 sprints × 2 weeks (Aug 2026 – Dec 2026) |
+| **Course** | Software Engineering Project TX00EY27-3012 |
+| **Team** | Lucky7 — Bayram Erdogan, Grigorii Tishchuk, Olena Petrova, Maria Kuznetsova |
+
+---
+
+## 2. Product Vision
+
+### Problem Statement
+
+Teachers managing student grades through paper journals or spreadsheets face time-consuming manual calculations, arithmetic errors, and no unified way to generate and share report cards — EduJournal replaces this with a centralized, role-based desktop application that automates grade tracking and report generation for administrators, teachers, and students.
 
 ### Vision Statement
 
-Our goal is to make managing student grades and academic performance easier for teachers. We want to create a reliable tool that handles grade calculations and report card creation automatically. In this way, teachers can spend less time on manual tasks and calculations and more time focusing on their students and their learning.
+> Provide teachers, students, and administrators with a reliable, multilingual grade management system that removes paper-based workflows and delivers instant, accurate academic reporting.
 
-### Goals
+### Main Goals
 
-- Deliver a fully functional product within the project timeline
-- Reduce the time teachers spend calculating grades manually
-- Reduce mistakes when calculating student averages and weighted averages
-- Make it easier for teachers to enter and manage student grades
-- Allow teachers to create accurate report cards more easily
-- Provide a simple and user-friendly interface for managing student records
-- Keep student and grade information organized in a reliable database
+- Reduce time teachers spend calculating grades manually
+- Eliminate errors in weighted average and report card calculations
+- Provide a simple, role-specific interface for all user types
+- Deliver a multilingual system supporting diverse users (EN, RU, TR, AR)
+- Automate build, test, and deployment through CI/CD and containerization
 
 ### Key Features
 
-- Add and manage student information
-- Enter grades for assignments, exams, and projects
-- Automatically calculate student averages
-- Calculate weighted averages for different types of assessments
-- Store and manage student and grade information
-- Create report cards based on student grades and performance
-- Display student grades and academic results in an organized way
-- Provide feedback / comments
-
-### UI Localization (Multi-language Support)
-
-EduJournal supports full multilingual user interface (UI) to accommodate diverse users. Static texts, labels, buttons, tables, and messages are externalized using Java `ResourceBundle` mechanism.
-
-- **Supported Languages (4):**
-    - 🇬🇧 English (`en_US`) — Default
-    - 🇷🇺 Russian (`ru_RU`) — Cyrillic support
-    - 🇹🇷 Turkish (`tr_TR`)
-    - 🇸🇦 Arabic (`ar_SA`) — Full Right-to-Left (RTL) layout orientation support via JavaFX `NodeOrientation`
-- **Dynamic Language Switcher:** Users can seamlessly switch languages on-the-fly directly from the GUI using the integrated header `ComboBox` selector without needing to restart the application.
-
-### Database Localization
-
-EduJournal stores all data using `utf8mb4` character encoding, supporting any Unicode script — Cyrillic, Arabic, Turkish, and Latin. System-defined labels (assessment types and role names) are translated using dedicated database tables and read at runtime for the active language.
-
-- **Encoding:** All tables use `utf8mb4` with `utf8mb4_unicode_ci` collation
-- **Locale persistence:** `preferred_locale` column in the `users` table — language restored automatically on login
-- **Assessment type names** *(translation table approach)*: `assessment_type_translation(type_key, lang, name)` — localized names for Exam, Homework, Project, etc., with English fallback
-- **Role labels** *(row approach)*: `role_translation(role_key, lang, label)` — localized Teacher, Student, Admin labels read from DB in the top bar and profile page
-
-### Diagrams
-
-- [Use Case Diagram](Documents/Diagrams/Use-Case-Diagram-Updated.png)
-- [ER Diagram](Documents/Diagrams/ER-diagram-Updated.png)
-- [Relational Model](Documents/Diagrams/db_relational_model_Updated.png)
-- [Class Diagram](Documents/Diagrams/ClassDiagram_Edujournal.png)
-- [Package Diagram](Documents/Diagrams/PackageDiagram_Edujournal.png)
-- [Sequence Diagram](Documents/Diagrams/SequenceDiagram_Edujournal.png)
+- Role-based access control (Admin / Teacher / Student)
+- Gradebook with configurable weighted assessment types (1–5 scale)
+- Automatic weighted grade and average calculation
+- PDF and CSV report card export
+- 4-language UI with live switching (EN · RU · TR · AR + RTL layout)
+- Database-level localization with UTF-8mb4 encoding
+- Jenkins CI/CD pipeline with SonarQube static analysis
+- Docker containerization and Docker Hub publishing
 
 ### Definition of Success
 
-The project will be successful if the gradebook system is completed on time, meets requirements, calculates grades accurately, and offers a reliable, user-friendly solution for teachers.
+The project is complete when:
+- All user stories are accepted
+- ≥ 90% instruction code coverage (JaCoCo)
+- All automated tests pass in the Jenkins pipeline
+- SonarQube quality gate passes
+- Docker image is published and functional
+- Full multilingual support is verified for all 4 languages
+- README, sprint reports, and diagrams are finalized
 
 ---
 
-## 2. Technology Stack & Dependencies
+## 3. Project Plan & Sprint Structure
 
-#### Development
-- Java Development Kit (JDK) 21
-- JavaFX 21 - desktop user interface
-- IntelliJ IDEA - IDE
-- Maven 3.x - build management
+**Methodology:** Agile Scrum — 2-week sprints, Trello for backlog and task management, GitHub for version control, Discord for team communication.
 
-#### Database
-- MariaDB - data storage
-- MariaDB Java Client 3.5.1
-- JPA / Hibernate ORM 6.6.1 - data access
-
-#### Testing
-- JUnit Jupiter 5.14.0 - unit testing
-- Mockito 5.11.0 - mocking
-- TestFX 4.0.16 - JavaFX UI testing
-- JMH 1.37 - performance benchmarking
-- JaCoCo 0.8.12 - code coverage
-
-#### DevOps
-- Jenkins - CI/CD pipeline
-- Docker - containerization (MariaDB and application image)
-- Kubernetes - orchestration (deploying the MariaDB container)
-
-#### Other Tools & Libraries
-- GitHub - version control
-- Trello - sprint planning and task management
-- Discord - team communication
-- jBCrypt 0.4 - password hashing
-- OpenPDF 1.3.43 - PDF report export
-- Figma - UI design and prototyping
-
-### Why We Chose These Technologies
-
-- **JavaFX** - the whole team codes in one language, no switching between frontend and backend languages.
-- **MariaDB** - a reliable relational database, good fit for structured data like students, grades, and courses.
-- **JPA (Hibernate)** - lets us work with Java classes instead of writing raw SQL by hand, which means less repetitive code and fewer manual query mistakes.
-- **Docker** - packages MariaDB the same way for every team member, so nobody has database setup problems on their own machine.
-- **Kubernetes** - deploys that Docker container.
-- **Jenkins** - automates building and testing the project on every change, catching mistakes earlier.
-- **JUnit** - lets us test grade calculations and other logic automatically, instead of checking everything by hand.
-- **Git / GitHub** - standard, reliable version control; lets the whole team work on the code without overwriting each other's work.
-- **Trello** - simple visual board for tracking sprint tasks and progress.
-- **Discord** - our team's main channel for daily communication and quick questions.
-- **jBCrypt** - securely hashes passwords so raw passwords are never stored in the database.
-- **Maven** - manages our project's dependencies and build process automatically.
-- **Figma** - lets us design and prototype the user interface before coding, so we can plan the layout and flow of the application.
+| Sprint | Dates | Scrum Master | Focus |
+|--------|-------|--------------|-------|
+| Sprint 1 | 17.08 – 31.08.2026 | Grigorii Tishchuk | Project Planning & Vision |
+| Sprint 2 | 31.08 – 14.09.2026 | Bayram Erdogan | Requirements & Database |
+| Sprint 3 | 15.09 – 27.09.2026 | Maria Kuznetsova | UI Implementation & CI |
+| Sprint 4 | 28.09 – 04.10.2026 | Olena Petrova | Docker Containerization |
+| Sprint 5 | 20.10 – 03.11.2026 | Grigorii Tishchuk | UI Localization |
+| Sprint 6 | 04.11 – 17.11.2026 | Olena Petrova | Database Localization & Code Quality |
+| Sprint 7 | 17.11 – 01.12.2026 | Bayram Erdogan | Quality Assurance & Testing |
+| Sprint 8 | 01.12 – 15.12.2026 | Maria Kuznetsova | Documentation & Finalization |
 
 ---
 
-## 3. Design & Development Methodology
+## Sprint 1 — Project Planning & Vision
 
-### Architecture
+**Scrum Master:** Grigorii Tishchuk
 
-The application follows a **Layered MVC Architecture**:
+Established the project foundation through requirements gathering and planning.
 
-| Layer | Technology | Responsibility |
-|---|---|---|
-| View | JavaFX / FXML | UI screens for each user role (teacher, student, admin) |
-| Controller | JavaFX Controllers | Handle user interactions, coordinate view and service layers |
-| Service / DAO | JPA / Hibernate | Business logic and database access via entity repositories |
-| Database | MariaDB | Persistent storage of users, courses, assessments, and grades |
+- Formed Team Lucky7 and selected the project topic
+- Created GitHub repository and Trello workspace
+- Defined project vision statement and goals
+- Designed Use Case Diagram (Admin, Teacher, Student roles)
+- Created initial Entity-Relationship Diagram (ERD)
+- Wrote initial user stories and product backlog
+- Selected technology stack and defined project scope
+- Identified project risks and constraints
 
-### Database Design
+**Diagrams:**
+[Use Case Diagram](Documents/Diagrams/Use-Case-Diagram-Updated.png) · [ER Diagram](Documents/Diagrams/ER-diagram-Updated.png)
 
-The relational schema covers users (teachers, students, admins), courses, assessments, and grades:
-
-- [ER Diagram](Documents/Diagrams/ER-diagram-Updated.png)
-- [Relational Model](Documents/Diagrams/db_relational_model_Updated.png)
-- [Database Tables](Documents/Diagrams/DB_TABLES.png)
-- [CRUD Operations](Documents/Diagrams/DB_CRUD_operations.png)
-
-For setup and connection configuration, see [DatabaseConfiguration.md](Documents/Diagrams/DatabaseConfiguration.md).
-
-### Development Process
-
-The project follows **Agile Scrum** over 8 weeks, divided into 4 sprints of 2 weeks each. Trello is used to plan tasks, track progress, and manage sprint activities. Each sprint produces a planning report and a review report (linked in the Sprint History section below).
-
-| Sprint | Focus |
-|---|---|
-| Sprint 1 | Requirement and Planning |
-| Sprint 2 | Design and Core Development |
-| Sprint 3 | Feature Implementation and Testing |
-| Sprint 4 | Finalization and Presentation |
+🔗 [Sprint 1 Planning Report](Documents/Sprint_Reports/Sprint1/Sprint_1_Planning_report.md)
+🔗 [Sprint 1 Review Report](Documents/Sprint_Reports/Sprint1/Sprint_1_Review_Report.md)
 
 ---
 
-## 4. Functional Testing
+## Sprint 2 — Requirements & Database
 
-### Testing Approach
+**Scrum Master:** Bayram Erdogan
 
-The project uses a combination of automated unit tests, UI tests, and performance benchmarks:
+Built the technical foundation: database schema, initial UI, and testing infrastructure.
 
-| Tool | Purpose | What is tested |
-|---|---|---|
-| JUnit 5 | Unit testing | Grade calculation logic, weighted averages, user authentication, CRUD operations |
-| Mockito | Mocking | Isolates business logic from database dependencies in unit tests |
-| TestFX | UI testing | Automated JavaFX UI interactions |
-| JMH | Performance benchmarks | Login, student/course/grade addition, data retrieval throughput |
-| JaCoCo | Code coverage | Reports coverage across all non-view classes |
+- Implemented MariaDB relational schema (users, courses, assessments, grades)
+- Developed CRUD operations for all core entities
+- Implemented initial JavaFX screens based on Figma designs (login, teacher gradebook, student report card)
+- Configured Maven project (`pom.xml`) and dependency management
+- Integrated JUnit 5 unit testing framework
+- Configured JaCoCo code coverage reporting
 
-### Running Tests
+**Database technology:** MariaDB with Hibernate 6 / JPA ORM
 
-Run unit tests:
+**Unit testing strategy:** JUnit Jupiter 5.14.0 + Mockito 5.11.0 for unit and mock testing; JaCoCo 0.8.12 for coverage reporting.
 
-```bash
-mvn test
-```
+**Diagrams:**
+[ER Diagram](Documents/Diagrams/ER-diagram-Updated.png) · [Relational Model](Documents/Diagrams/db_relational_model_Updated.png) · [DB Tables](Documents/Diagrams/DB_TABLES.png)
 
-Generate the JaCoCo code coverage report:
-
-```bash
-mvn clean verify
-```
-
-The coverage report is generated in `public_html/`.
-
-Run performance benchmarks:
-
-```bash
-mvn clean verify -Pperformance
-```
-
-Performance test results are saved in `performance-results/`.
-
-### Coverage Report
-
-[JaCoCo Code Coverage Report](https://users.metropolia.fi/~grigorit/devops/jacoco/)
+🔗 [Sprint 2 Planning Report](Documents/Sprint_Reports/Sprint2/Sprint_2_Planning_Report.md)
+🔗 [Sprint 2 Review Report](Documents/Sprint_Reports/Sprint2/Sprint_2_Review_Report.md)
+🔗 [Database Configuration](Documents/Diagrams/DatabaseConfiguration.md)
 
 ---
 
-## 5. Setup & Execution Instructions
+## Sprint 3 — UI Implementation & CI
+
+**Scrum Master:** Maria Kuznetsova
+
+Completed the core feature set, established the Jenkins CI/CD pipeline, and expanded testing.
+
+**UI framework:** JavaFX 21 with FXML markup, Figma-designed wireframes.
+
+**Screens implemented:** Login, Admin Dashboard, Teacher Gradebook, Student Report Card, Course Management, User Management.
+
+**Jenkins pipeline stages:**
+1. **Checkout** — clone from GitHub main branch
+2. **Create .env** — inject database credentials
+3. **Build** — `mvn clean test` (excludes E2E tests)
+4. **Test** — JUnit test execution and report publishing
+5. **Coverage** — JaCoCo report generation and HTML publishing
+
+**Code coverage target:** ≥ 70% instruction coverage via JaCoCo
+
+Additional deliverables: user authentication (jBCrypt), role-based navigation, weighted grade calculation, CSV/PDF export, local Docker image built and tested.
+
+🔗 [Sprint 3 Planning Report](Documents/Sprint_Reports/Sprint3/Sprint_3_Planning_Report.md)
+🔗 [Sprint 3 Review Report](Documents/Sprint_Reports/Sprint3/Sprint_3_Review_Report.md)
+🔗 [JaCoCo Coverage Report](https://users.metropolia.fi/~grigorit/devops/jacoco/)
+
+---
+
+## Sprint 4 — Docker Containerization
+
+**Scrum Master:** Olena Petrova
+
+Containerized the application and published to Docker Hub.
+
+**Purpose of Docker:** Provide a reproducible, platform-independent runtime for both development and testing. Eliminates database setup inconsistencies across team members' machines.
+
+**Services containerized:**
+- `edujournal-db` — MariaDB database container
+- `edujournal-frontend` — JavaFX application container (GUI-enabled, X11 forwarding)
+
+**Dockerfile overview:** Multi-stage build — Maven stage compiles the JAR; runtime stage uses Eclipse Temurin JDK 21 with JavaFX and X11 libraries for GUI rendering inside the container.
+
+**Docker Compose:** Defines both services with a shared Docker network, environment file injection (`.env.docker`), and volume mounts for configuration.
+
+**Used in development/testing:** Each developer pulls the MariaDB container to avoid local database setup. The Jenkins pipeline builds and pushes the application image after every successful build.
+
+**Published image:** [`gregtish/edujournal-frontend:latest`](https://hub.docker.com/r/gregtish/edujournal-frontend)
+
+🔗 [Sprint 4 Planning Report](Documents/Sprint_Reports/Sprint4/Sprint_4_Planning_Report.md)
+🔗 [Sprint 4 Review Report](Documents/Sprint_Reports/Sprint4/Sprint_4_Review_Report.md)
+
+---
+
+## Sprint 5 — UI Localization
+
+**Scrum Master:** Grigorii Tishchuk
+
+Implemented full multilingual UI support using Java ResourceBundle.
+
+**Supported UI languages:**
+
+| Code | Language | Contributor | Notes |
+|------|----------|-------------|-------|
+| `en_US` | English | — | Default locale |
+| `ru_RU` | Russian | Maria Kuznetsova | Cyrillic character support |
+| `tr_TR` | Turkish | Bayram Erdogan | Special character support |
+| `ar_SA` | Arabic | Olena Petrova | Full RTL layout support |
+
+**Localization approach:**
+- All static UI text externalized to `.properties` resource files per locale
+- In-GUI language selector (`ComboBox`) in the header — switches locale without restarting the application
+- RTL layout applied automatically for Arabic via JavaFX `NodeOrientation.RIGHT_TO_LEFT`
+- Dynamic switching updates labels, tables, buttons, and messages in real time
+
+**Kubernetes:** Not applied in this project. Docker deployment via `docker run` and Docker Compose is used for orchestration.
+
+🔗 [Sprint 5 Planning Report](Documents/Sprint_Reports/Sprint5/sprint_5_planning_report.md)
+🔗 [Sprint 5 Review Report](Documents/Sprint_Reports/Sprint5/sprint_5_review_report.md)
+🔗 [UI Localization Documentation](Documents/Localization/UI_Localization.md)
+
+---
+
+## Sprint 6 — Database Localization
+
+**Scrum Master:** Olena Petrova
+
+Extended localization to the database layer and improved code quality via static analysis.
+
+**Language/region-specific data handling:**
+- `assessment_type_translation(type_key, lang, name)` — localized names for assessment types with English fallback
+- `role_translation(role_key, lang, label)` — localized role labels read from the database at runtime
+- `preferred_locale` column in `users` table — restores the user's preferred language on login
+- All tables use `utf8mb4` encoding with `utf8mb4_unicode_ci` collation for full Unicode support
+
+**Migration / schema changes:** Translation tables and the locale column were added via SQL migration scripts. Hibernate entity mappings were updated accordingly.
+
+**Validation approach:** Unit tests verify locale-aware data retrieval; end-to-end tests confirm that UI reflects database-sourced translated labels for all 4 languages.
+
+**Code quality:** SonarQube with SonarScanner identified code smells, duplication, and maintainability issues. Controllers, services, DAOs, and utilities were refactored. JavaDoc added; code formatted with Google Java Format. Formal Acceptance Test Plan prepared.
+
+🔗 [Sprint 6 Planning Report](Documents/Sprint_Reports/Sprint6/sprint_6_planning_report.md)
+🔗 [Sprint 6 Review Report](Documents/Sprint_Reports/Sprint6/sprint_6_review_report.md)
+🔗 [Database Localization Report](Documents/Localization/DatabaseLocalizationReport.md)
+🔗 [Statistical Code Review Report](Documents/StatisticalСodeReviewReport.md)
+🔗 [Acceptance Test Plan](Documents/AcceptanceTestPlanning.pdf)
+
+---
+
+## Sprint 7 — Quality Assurance
+
+**Scrum Master:** Bayram Erdogan
+
+Comprehensive quality assurance covering functional testing, usability evaluation, performance benchmarking, and static analysis.
+
+**SonarQube usage and metrics:**
+- Quality gate: **passed**
+- Metrics reviewed: coverage, complexity, duplication, maintainability
+- Code smells identified and resolved; duplicate logic refactored
+
+![SonarQube Dashboard](Documents/screenshots/sonar-dashboard.png)
+
+**Code quality goals:** ≥ 90% instruction coverage, zero critical code smells, quality gate green.
+
+**Functional and non-functional testing results:**
+
+| Metric | Result |
+|--------|--------|
+| Unit tests | 403 / 403 passed (100%) |
+| Instruction coverage (JaCoCo) | 95% |
+| Branch coverage | 87% |
+| UAT test cases | 40 / 40 passed (100%) |
+| Bugs found & fixed | 10 (BUG-01 to BUG-10) |
+| Heuristic findings | 12 identified, 7 fixed |
+
+**Testing tools:** JUnit 5, Mockito, TestFX (E2E), JaCoCo, JMH (performance), Nielsen's 10 Heuristics (usability), SonarQube (static analysis).
+
+🔗 [Sprint 7 Planning Report](Documents/Sprint_Reports/Sprint7/Sprint_7_Planning_Report.md)
+🔗 [Sprint 7 Test Plan](Documents/Sprint_Reports/Sprint7/Sprint_7_Test_Plan.md)
+🔗 [Sprint 7 Review Report](Documents/Sprint_Reports/Sprint7/Sprint_7_Review_Report.md)
+🔗 [Bug Tracking Report](Documents/Reports/Sprint_7_Bug_Tracking.md)
+🔗 [Heuristic Evaluation](Documents/Reports/Sprint_7_Heuristic_Evaluation.md)
+🔗 [Performance Test Results](Documents/Reports/Sprint_7_Performans_Test.md)
+🔗 [UAT Summary](Documents/Reports/Sprint_7_UAT_Summary.md)
+
+---
+
+## Sprint 8 — Documentation & Finalization
+
+**Scrum Master:** Maria Kuznetsova
+
+Final sprint — completing all documentation, polishing the codebase, and preparing the project for handover and presentation.
+
+**Technical documentation:**
+- README updated to cover all 8 sprints per course requirements
+- [Jenkinsfile](Jenkinsfile) — CI/CD pipeline stages documented inline
+- [Dockerfile](Dockerfile) — containerization approach documented
+- [sonar-project.properties](sonar-project.properties) — SonarQube configuration
+
+**User documentation:**
+- [Feature Documentation](Documents/Features.md) — all implemented features described by role
+- [Database Configuration Guide](Documents/Diagrams/DatabaseConfiguration.md)
+- [UI Localization Guide](Documents/Localization/UI_Localization.md) — includes instructions for adding new languages
+
+**API documentation:**
+- [Data Access API](Documents/API/Data_Access_API.md) — internal DAO/service layer API reference
+
+**Final system architecture diagrams:**
+
+| Diagram | Link |
+|---------|------|
+| Class Diagram | [ClassDiagram_Edujournal.png](Documents/Diagrams/ClassDiagram_Edujournal.png) |
+| Package Diagram | [PackageDiagram_Edujournal.png](Documents/Diagrams/PackageDiagram_Edujournal.png) |
+| Sequence Diagram | [SequenceDiagram_Edujournal.png](Documents/Diagrams/SequenceDiagram_Edujournal.png) |
+| ER Diagram | [ER-diagram-Updated.png](Documents/Diagrams/ER-diagram-Updated.png) |
+| Relational Model | [db_relational_model_Updated.png](Documents/Diagrams/db_relational_model_Updated.png) |
+
+🔗 Sprint 8 Planning Report — *in progress*
+🔗 Sprint 8 Review Report — *in progress*
+
+---
+
+## 12. How to Run the Project
 
 ### Prerequisites
 
-- Java 21
-- Maven
-- MariaDB
+- Java 21 (JDK)
+- Maven 3.x
+- MariaDB (running instance)
 - Git
-- Docker (optional, for containerized run)
-- Xming or VcXsrv (Windows only, required for Docker GUI — start XLaunch before running the container)
-- XQuartz (macOS only, required for Docker GUI — start XQuartz before running the container)
+- Docker (for containerized run)
+- **Windows:** Xming or VcXsrv — start XLaunch before running the Docker container
+- **macOS:** XQuartz — start before running the Docker container
 
+### Environment Setup
 
-### Steps
-
-**1.** Clone the repository
-
+1. Clone the repository:
 ```bash
 git clone https://github.com/GrigoriiTishchuk/SWE-Project.git
 cd SWE-Project
 ```
 
-**2.** Set up the database
+2. Copy the example environment file and fill in your database credentials:
+```bash
+cp .env.example .env
+```
 
-Make sure MariaDB is installed and running. For detailed configuration and initialization steps, see:
-- [DatabaseConfiguration.md](Documents/Diagrams/DatabaseConfiguration.md)
-- [DatabaseTest.md](Documents/Diagrams/DatabaseTest.md)
+3. Set up the database — see [DatabaseConfiguration.md](Documents/Diagrams/DatabaseConfiguration.md) for schema initialization steps.
 
-**3.** Run the application
+### Run Locally
 
 ```bash
 mvn javafx:run
@@ -242,164 +343,118 @@ mvn javafx:run
 
 ### Run with Docker
 
-Pull the Docker image from Docker Hub:
+[DockerHub Repository](https://hub.docker.com/r/gregtish/edujournal-frontend)
 
+Copy `.env.docker.example` to `.env.docker` and fill in your credentials:
+```bash
+cp .env.docker.example .env.docker
+```
+
+Pull the image:
 ```bash
 docker pull gregtish/edujournal-frontend:latest
 ```
 
-Make sure the MariaDB container (`edujournal-db`) is running first, then run the application container:
+Make sure MariaDB is running locally, then run the application:
+```bash
+docker run --rm -e DISPLAY=host.docker.internal:0.0 -v ".env.docker:/app/.env" gregtish/edujournal-frontend:latest
+```
+
+> **Windows:** Xming (or VcXsrv) must be running with **Disable access control** checked before launching the container.
+
+
+### How to Access the Application
+
+The application launches as a JavaFX desktop window. Log in with your role credentials (Admin / Teacher / Student). Language can be switched from the header dropdown at any time without restarting.
+
+---
+
+## 13. Testing Instructions
+
+### Run Unit Tests
 
 ```bash
-docker run --rm -e DISPLAY=host.docker.internal:0.0 --network container:edujournal-db -v ".env.docker:/app/.env" --entrypoint sh gregtish/edujournal-frontend:latest -c "java -cp /app/target/edujournal-frontend-0.1.0.jar com.edujournal.Launcher"
+mvn test
 ```
 
-[DockerHub Repository](https://hub.docker.com/r/gregtish/edujournal-frontend)
+### Generate JaCoCo Coverage Report
 
-### Language Selection
-Upon launching the application, you can choose your preferred language (**English, Russian, Turkish, or Arabic**) instantly using the language selection dropdown located at the top of the main window. For Arabic, the application layout automatically adjusts to Right-to-Left (RTL) mode.
+```bash
+mvn clean verify
+```
 
+Report is generated in `public_html/index.html`.
+View online: [JaCoCo Coverage Report](https://users.metropolia.fi/~grigorit/devops/jacoco/)
 
+### Run End-to-End UI Tests (TestFX)
 
----
+```bash
+mvn test -Pui-tests
+```
 
-## Sprint History
+### Run Performance Benchmarks (JMH)
 
-### Sprint 1 - Requirement and Planning
+```bash
+mvn clean verify -Pperformance
+```
 
-Focus: understanding the project and planning the work for upcoming sprints.
+Results saved to `performance-results/`.
 
-- Project requirements analyzed and gathered
-- User stories and product backlog created in Trello
-- Project vision defined
-- Project plan created
-- Key UI design elements created
-- Database structure designed
+### SonarQube Analysis
 
-🔗 [Sprint 1 Planning](Documents/Sprint_Reports/Sprint1/Sprint_1_Planning_report.md)
-🔗 [Sprint 1 Review](Documents/Sprint_Reports/Sprint1/Sprint_1_Review_Report.md)
+```bash
+mvn sonar:sonar
+```
 
----
-
-### Sprint 2 - Design and Core Development
-
-- Designed and implemented database schema (MariaDB tables, CRUD operations)
-- Developed initial JavaFX UI views referencing Figma designs
-- Set up JPA entities and connected to MariaDB
-- Wrote JUnit unit tests for key backend functions
-- Configured JaCoCo code coverage reporting and published report
-
-🔗 [Sprint 2 Planning](Documents/Sprint_Reports/Sprint2/Sprint_2_Planning_Report.md)
-🔗 [Sprint 2 Review](Documents/Sprint_Reports/Sprint2/Sprint_2_Review_Report.md)
-🔗 [JaCoCo Code Coverage Report](https://users.metropolia.fi/~grigorit/devops/jacoco/)
+Requires a running SonarQube instance. See [sonar-project.properties](sonar-project.properties) for configuration.
 
 ---
 
-### Sprint 3 - CI/CD Integration, Feature Extension, Basic Docker Image, and Testing
-
-- Implement student and grade management features
-- Complete grade calculation logic
-- Implement report card generation
-- Perform unit testing using JUnit
-- Integrated Jenkins CI/CD pipeline (checkout, Maven build, JUnit tests, JaCoCo coverage report)
-- Created and tested a local Docker image of the project
-- Extended unit test suite with JaCoCo code coverage reporting
-- User authentication with input validation and jBCrypt password hashing
-- Admin reporting and analytics dashboard
-- CSV and PDF export for gradebook and course report
-
-🔗 [Sprint 3 Planning](Documents/Sprint_Reports/Sprint3/Sprint_3_Planning_Report.md)
-🔗 [Sprint 3 Review](Documents/Sprint_Reports/Sprint3/Sprint_3_Review_Report.md)
-🔗 [JaCoCo Code Coverage Report](https://users.metropolia.fi/~grigorit/devops/jacoco/)
-
----
-
-### Sprint 4 - Finalization and Presentation
-
-- Final features integrated
-- Bugs fixed and system stabilized
-- Project documentation completed
-- Final project presentation prepared
-- GUI-enabled Docker image created for the JavaFX application
-
-🔗 [Sprint 4 Planning](Documents/Sprint_Reports/Sprint4/Sprint_4_Planning_Report.md)
-🔗 [Sprint 4 Review](Documents/Sprint_Reports/Sprint4/Sprint_4_Review_Report.md)
-🔗 [JaCoCo Code Coverage Report](https://users.metropolia.fi/~grigorit/devops/jacoco/)
-
----
-
-### Sprint 5 - UI Localization
-
-- Externalized all static text elements into `ResourceBundle` property files
-- Implemented dynamic in-GUI language selector (`ComboBox`) for real-time locale switching
-- Added support for 4 languages: English, Russian, Turkish, and Arabic
-- Implemented automatic layout direction adjustment (RTL support for Arabic)
-- Updated project documentation and GitHub repository
-
-🔗 [Sprint 5 Planning](Documents/Sprint_Reports/Sprint5/Sprint_5_Planning_Report.md)
-🔗 [Sprint 5 Review](Documents/Sprint_Reports/Sprint5/Sprint_5_Review_Report.md)
-🔗 [UI Localization Documentation](Documents/Localization/UI_Localization.md)
-
----
-
-### Sprint 6 - Database Localization, Code Review and Refactoring
-
-- Implemented database-level localization support using translation tables and locale persistence.
-- Added multilingual database content retrieval for supported languages.
-- Verified UTF-8 compatibility and locale-aware data handling across the application.
-- Conducted static code analysis using SonarQube and SonarScanner.
-- Reviewed project metrics including code coverage, complexity, maintainability, and code duplication.
-- Refactored controllers, services, DAO classes, and utility components to improve maintainability.
-- Added JavaDoc documentation and standardized code formatting using Google Java Format.
-- Prepared a formal Acceptance Test Plan including acceptance criteria and coverage matrix.
-- Updated ER diagrams, UML diagrams, and additional architecture documentation.
-- Verified stability through unit, integration, and end-to-end testing.
-
-🔗 [Sprint 6 Planning](Documents/Sprint_Reports/Sprint6/sprint_6_planning_report.md)  
-🔗 [Sprint 6 Review](Documents/Sprint_Reports/Sprint6/sprint_6_review_report.md)  
-🔗 [Database Localization Report](Documents/Localization/DatabaseLocalizationReport.md)  
-🔗 [Statistical Code Review Report](Documents/StatisticalСodeReviewReport.md)  
-🔗 [Acceptance Test Plan](Documents/AcceptanceTestPlanning.pdf)
-
----
-
-### Sprint 7 - Functional and Non-functional Testing
-
-- Created a test plan covering functional, localization, usability, performance, security, CI/CD, SonarQube, and Docker validation.
-- Defined test environments, data, entry/exit criteria, defect tracking fields, evidence requirements, and functional test scenarios.
-
-🔗 [Sprint 7 Planning Report](Documents/Sprint_Reports/Sprint7/Sprint_7_Planning_Report.md)
-🔗 [Sprint 7 Test Plan](Documents/Sprint_Reports/Sprint7/Sprint_7_Test_Plan.md)
-
-## Documentation
-
-- [Feature Documentation](Documents/Features.md) - full description of implemented features by role
-- [UI Localization](Documents/Localization/UI_Localization.md) - localization framework, supported languages, RTL support, and guide for adding new languages
-- [DB Localization Plan & Implementation Report](Documents/Localization/DatabaseLocalizationReport.md) — Sprint 6 formal deliverable: plan, strategy, and results
-- [DB Localization Strategy](Documents/Localization/DB_Localization.md) — design approach, schema details, and validation
-- [DB Localization Implementation](Documents/Localization/DB_Localization_Implementation.md) — code-level technical details with Java and SQL examples
-
----
-
-## Repository Structure
+## 14. Repository Structure
 
 ```
-/Documents          → Documentation and reports
-/performance-results → Performance test results
-/public_html        → JaCoCo code coverage report
-/src                → Source code and tests
+/Documents
+│   ├── /API                    → Data Access API documentation
+│   ├── /Diagrams               → UML, ER, and relational model diagrams
+│   ├── /Localization           → UI and DB localization documentation
+│   ├── /Reports                → Bug tracking, UAT, heuristic, performance reports
+│   ├── /Sprint_Reports         → Planning and review reports for all 8 sprints
+│   └── /screenshots            → Application and report screenshots
+/performance-results            → JMH performance benchmark output
+/public_html                    → JaCoCo code coverage HTML report
+/src
+│   ├── /main/java/com/edujournal
+│   │   ├── /backend            → Service layer and utilities
+│   │   ├── /config             → Application configuration
+│   │   ├── /dao                → Data Access Objects (database queries)
+│   │   ├── /database           → Database connection setup
+│   │   ├── /entity             → JPA entity classes
+│   │   ├── /model              → Domain model classes
+│   │   └── /view               → JavaFX UI controllers (admin, teacher, student, common)
+│   ├── /main/resources
+│   │   ├── /css                → Stylesheets (buttons, components, tables)
+│   │   ├── /database           → schema.sql and data.sql
+│   │   ├── /images             → Application images and icons
+│   │   ├── /META-INF           → persistence.xml (JPA configuration)
+│   │   └── MessagesBundle_*.properties → Locale files (EN, RU, AR, TR + default)
+│   └── /test                   → JUnit unit tests and TestFX UI tests
+Dockerfile                      → Multi-stage Docker build
+Jenkinsfile                     → CI/CD pipeline definition
+pom.xml                         → Maven build and dependency configuration
+sonar-project.properties        → SonarQube analysis configuration
 ```
 
 ---
 
-## Authors
+## 15. Authors
 
-- Olena Petrova
-- Bayram Erdogan
-- Grigorii Tishchuk
-- Maria Kuznetsova
+| Name | Role |
+|------|------|
+| Bayram Erdogan | Developer / QA — testing |
+| Grigorii Tishchuk | Developer / DevOps — Docker, Jenkins CI/CD |
+| Olena Petrova | Developer / QA — SonarQube, code quality |
+| Maria Kuznetsova | Developer / Full-Stack — core logic, UI/UX, code review |
 
-Course name and semester:
-
-- Software Engineering Project TX00EY27-3012
-- Academic Year 2026-2027
+**Course:** Software Engineering Project TX00EY27-3012
+**Institution:** Metropolia University of Applied Sciences
+**Academic Year:** 2026–2027
