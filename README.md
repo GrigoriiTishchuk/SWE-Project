@@ -455,6 +455,6 @@ sonar-project.properties        → SonarQube analysis configuration
 | Olena Petrova | Developer / QA — SonarQube, code quality |
 | Maria Kuznetsova | Developer / Full-Stack — core logic, UI/UX, code review |
 
-**Course:** Software Engineering Project TX00EY27-3012
-**Institution:** Metropolia University of Applied Sciences
+**Course:** Software Engineering Project TX00EY27-3012  
+**Institution:** Metropolia University of Applied Sciences  
 **Academic Year:** 2026–2027
