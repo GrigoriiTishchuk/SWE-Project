@@ -1,4 +1,4 @@
-# EduJournal - Teacher's Gradebook & Report Card System
+# EduJournal - Teacher's Gradebook and Report Card System
 
 [![Demo – click to watch](https://img.shields.io/badge/▶%20Watch%20Demo-blue?style=for-the-badge)](https://github.com/user-attachments/assets/76eb1713-3c7f-47b5-8c9c-df7d5a7a4d88)
 
@@ -10,7 +10,7 @@
 
 | | |
 |---|---|
-| **Project name** | EduJournal - Teacher's Gradebook & Report Card System |
+| **Project name** | EduJournal - Teacher's Gradebook and Report Card System |
 | **Problem solved** | Manual, error-prone paper-based grade management |
 | **Target users** | Administrators, Teachers, Students |
 | **Main technologies** | Java 21, JavaFX 21, Hibernate 6, MariaDB, Jenkins, Docker, SonarQube |
