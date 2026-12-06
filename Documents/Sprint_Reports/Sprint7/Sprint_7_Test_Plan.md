@@ -266,15 +266,18 @@ Severity guidance: **Critical** means data loss, unauthorized access, unusable l
 
 ## 10. Execution log
 
-Complete this table during the sprint rather than filling it with planned results.
+The following log distinguishes locally reproduced results from results reported in the sprint documents. Reported results without execution metadata or attached evidence are identified as such and should not be treated as independently verified.
 
-| Execution date | Build/commit | Test scope | Tester | Passed | Failed | Blocked | Evidence/link |
-|---|---|---|---|---:|---:|---:|---|
-| TBD | TBD | Unit and integration | TBD | - | - | - | - |
-| TBD | TBD | E2E and functional smoke | TBD | - | - | - | - |
-| TBD | TBD | Localization and heuristic evaluation | TBD | - | - | - | - |
-| TBD | TBD | Performance and security | TBD | - | - | - | - |
-| TBD | TBD | Jenkins, SonarQube, and Docker | TBD | - | - | - | - |
+| Execution date | Build/commit | Test scope | Tester / source | Passed | Failed | Blocked / notes                                                                                                                                    | Evidence |
+|---|---|---|---|---:|---:|----------------------------------------------------------------------------------------------------------------------------------------------------|---|
+| 2026-11-29 | `050d24e` | Unit, service, DAO, and other non-E2E automated tests (`mvn clean verify -Dtest=!com.edujournal.e2e.**`) | Automated Maven run (local) | 389 | 0 | 0                                                                                                                                                  | Maven output; `target/surefire-reports/` (attach or publish before submission). JaCoCo: 90.8% instruction, 83.7% branch coverage. |
+| 2026-11-29 | `050d24e` | E2E tests (`mvn clean test`) | Automated TestFX run (local) | 10 | 1 | 0                                                                                                                                                  | `AdminE2ETest.adminCanCreateStudent` errored with `NoSuchElementException` while TestFX was locating a window; see `target/surefire-reports/`. |
+| Not recorded | Not recorded | UAT (10 cases × 4 team members) | Sprint 7 UAT summary; testers listed there | 40 reported | 0 reported | 0                                                                                                                                                  | [UAT Summary](../../Reports/Sprint_7_UAT_Summary.md) |
+| Not recorded | Not recorded | Localization and heuristic evaluation | Sprint 7 reports | Not separately counted | Not separately counted | Heuristic report records 12 findings: 6 fixed and 6 open. Localization results are reported, but per-locale execution evidence/date is not logged. | [Heuristic Evaluation](../../Reports/Sprint_7_Heuristic_Evaluation.md) |
+| Not recorded | Not recorded | Performance and security | Benchmark files and automated security tests | 42 security test cases passed in local test reports; 7 benchmark result files are present | 0 automated security test failures | Performance acceptance targets and one-hour reliability test are not evidenced; benchmark environment and run metadata are missing.                | `performance-results/*.txt`; `target/surefire-reports/` (attach or publish before submission). |
+| 2026-11-29 | `050d24e` | Jenkins, SonarQube, and Docker | Local environment check | Docker image build succeeded | — | Jenkins pipeline was not run; local SonarQube was unavailable. Docker image startup, database connection, and GUI smoke test remain unverified.    | Jenkins build URL and fresh SonarQube report not available; Docker build output is local and should be attached if used. |
+
+**Reconciliation required:** The Sprint 7 review report currently states 392 tests passed and 95%/87% coverage. Those figures do not match the clean local run above (389 passed in the non-E2E run; 389 passed plus one E2E error in the full run, and 90.8%/83.7% coverage). Update the review report to the agreed final execution evidence before submission.
 
 ## 11. Risks and mitigation
 
@@ -286,11 +289,3 @@ Complete this table during the sprint rather than filling it with planned result
 | Incomplete grade data produces misleading reports | Incorrect academic results | Include complete and incomplete datasets and verify the documented dash behavior |
 | CI and Docker credentials are unavailable | Pipeline/deployment cannot be verified | Request credentials before execution; never place secrets in the repository |
 | A fix causes a regression in another role | Cross-role data or permission failure | Re-run the regression smoke set after every High/Critical fix |
-
-## 12. Approval
-
-| Role | Name | Date | Approval |
-|---|---|---|---|
-| Test plan owner / Scrum Master | Bayram Erdogan | TBD | Pending |
-| Product Owner / lecturer | TBD | TBD | Pending |
-| Technical reviewer | TBD | TBD | Pending |

@@ -1,2 +1,2 @@
 Benchmark                               Mode  Cnt  Score   Error  Units
-GradesAdditionPerformanceTest.addGrade  avgt    3  0,141 ± 0,008  ms/op
+GradesAdditionPerformanceTest.addGrade  avgt    3  0,134 ± 0,018  ms/op
