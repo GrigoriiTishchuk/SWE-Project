@@ -75,7 +75,7 @@ The project is complete when:
 | Sprint 5 | 20.10 – 03.11.2026 | Grigorii Tishchuk | UI Localization |
 | Sprint 6 | 04.11 – 17.11.2026 | Olena Petrova | Database Localization & Code Quality |
 | Sprint 7 | 17.11 – 01.12.2026 | Bayram Erdogan | Quality Assurance & Testing |
-| Sprint 8 | 01.12 – 15.12.2026 | Maria Kuznetsova | Documentation & Finalization |
+| Sprint 8 | 01.12 – 07.12.2026 | Maria Kuznetsova | Documentation & Finalization |
 
 ---
 
@@ -125,6 +125,15 @@ Built the technical foundation: database schema, initial UI, and testing infrast
 
 **Database technology:** MariaDB with Hibernate 6 / JPA ORM
 
+**Database implementation overview:**
+- 7 core entity tables: `users`, `students`, `academic_groups`, `courses`, `enrollments`, `assessments`, `grades`
+- Each user has one role (ADMIN, TEACHER, STUDENT) and one optional student profile
+- Students belong to academic groups; courses are linked to a teacher and an academic group
+- Enrollments connect individual students to courses; assessments and grades are scoped per enrollment
+- Hibernate manages entity mapping, relationships, and transactions via JPA annotations
+- JPQL with bound parameters used throughout the DAO layer for safe, type-aware queries
+- All tables use UTF-8mb4 encoding with utf8mb4_unicode_ci collation for full Unicode support
+
 **Unit testing strategy:** JUnit Jupiter 5.14.0 + Mockito 5.11.0 for unit and mock testing; JaCoCo 0.8.12 for coverage reporting.
 
 **Diagrams:**
@@ -142,7 +151,13 @@ Built the technical foundation: database schema, initial UI, and testing infrast
 
 Completed the core feature set, established the Jenkins CI/CD pipeline, and expanded testing.
 
-**UI framework:** JavaFX 21 with FXML markup, Figma-designed wireframes.
+**UI framework and design approach:**
+- JavaFX 21 with FXML markup for declarative UI definition — view structure is defined in `.fxml` files, cleanly separated from controller logic
+- Figma used for wireframe design before implementation — screens were designed as a cohesive system before any code was written
+- CSS stylesheets applied for consistent component styling across buttons, tables, and form elements
+- Role-based navigation: each role (Admin, Teacher, Student) gets a dedicated sidebar and dashboard loaded at login
+- Reusable UI components: `TopBar` (language selector, logout), `StatCard` (dashboard statistics), `GradeDistributionCard`, sidebar navigation
+- Scene switching handled centrally to support live locale reloading without application restart
 
 **Screens implemented:** Login, Admin Dashboard, Teacher Gradebook, Student Report Card, Course Management, User Management.
 
@@ -153,7 +168,7 @@ Completed the core feature set, established the Jenkins CI/CD pipeline, and expa
 4. **Test** - JUnit test execution and report publishing
 5. **Coverage** - JaCoCo report generation and HTML publishing
 
-**Code coverage target:** ≥ 70% instruction coverage via JaCoCo
+**Code coverage target:** ≥ 80% instruction coverage via JaCoCo
 
 Additional deliverables: user authentication (jBCrypt), role-based navigation, weighted grade calculation, CSV/PDF export, local Docker image built and tested.
 
@@ -209,7 +224,6 @@ Implemented full multilingual UI support using Java ResourceBundle.
 - RTL layout applied automatically for Arabic via JavaFX `NodeOrientation.RIGHT_TO_LEFT`
 - Dynamic switching updates labels, tables, buttons, and messages in real time
 
-**Kubernetes:** Not applied in this project. Docker deployment via `docker run` and Docker Compose is used for orchestration.
 
 🔗 [Sprint 5 Planning Report](Documents/Sprint_Reports/Sprint5/sprint_5_planning_report.md)
 🔗 [Sprint 5 Review Report](Documents/Sprint_Reports/Sprint5/sprint_5_review_report.md)
@@ -273,7 +287,10 @@ Comprehensive quality assurance covering functional testing, usability evaluatio
 
 🔗 [Sprint 7 Planning Report](Documents/Sprint_Reports/Sprint7/Sprint_7_Planning_Report.md)
 🔗 [Sprint 7 Test Plan](Documents/Sprint_Reports/Sprint7/Sprint_7_Test_Plan.md)
+🔗 [Sprint 7 Review Report](Documents/Sprint_Reports/Sprint7/Sprint_7_Review_Report.md)
+🔗 [Bug Tracking Report](Documents/Reports/Sprint_7_Bug_Tracking.md)
 🔗 [Heuristic Evaluation](Documents/Reports/Sprint_7_Heuristic_Evaluation.md)
+🔗 [Performance Test Results](Documents/Reports/Sprint_7_Performans_Test.md)
 🔗 [UAT Summary](Documents/Reports/Sprint_7_UAT_Summary.md)
 
 ---
@@ -308,8 +325,9 @@ Final sprint - completing all documentation, polishing the codebase, and prepari
 | ER Diagram | [ER-diagram-Updated.png](Documents/Diagrams/ER-diagram-Updated.png) |
 | Relational Model | [db_relational_model_Updated.png](Documents/Diagrams/db_relational_model_Updated.png) |
 
-🔗 Sprint 8 Planning Report - *in progress*
-🔗 Sprint 8 Review Report - *in progress*
+🔗 [Quality Assurance Summary](Documents/Reports/EduJournal_Quality_Assurance_Summary.pdf)
+🔗 [Sprint 8 Planning Report](Documents/Sprint_Reports/Sprint8/Sprint_8_Planning_Report.md)
+🔗 [Sprint 8 Review Report](Documents/Sprint_Reports/Sprint8/Sprint_8_Review_Report.md)
 
 ---
 
