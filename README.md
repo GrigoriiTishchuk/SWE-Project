@@ -149,7 +149,7 @@ Built the technical foundation: database schema, initial UI, and testing infrast
 
 **Scrum Master:** Maria Kuznetsova
 
-Completed the core feature set, established the Jenkins CI/CD pipeline, and expanded testing.
+Delivered the complete application — all UI screens, all core features, and all business logic were implemented in this sprint. Established the Jenkins CI/CD pipeline and expanded the test suite.
 
 **UI framework and design approach:**
 - JavaFX 21 with FXML markup for declarative UI definition — view structure is defined in `.fxml` files, cleanly separated from controller logic
@@ -159,7 +159,20 @@ Completed the core feature set, established the Jenkins CI/CD pipeline, and expa
 - Reusable UI components: `TopBar` (language selector, logout), `StatCard` (dashboard statistics), `GradeDistributionCard`, sidebar navigation
 - Scene switching handled centrally to support live locale reloading without application restart
 
-**Screens implemented:** Login, Admin Dashboard, Teacher Gradebook, Student Report Card, Course Management, User Management.
+**All screens implemented:**
+- Login with role-based navigation
+- Admin: Dashboard, User Management (students & teachers), Academic Group Management, Course Management
+- Teacher: Dashboard, Gradebook with grade entry and assessment management, Course Report
+- Student: Dashboard, Report Card
+- Shared: Own Profile page
+
+**All core features implemented:**
+- User authentication with jBCrypt password hashing
+- Full CRUD for users, groups, courses, assessments, and grades
+- Weighted grade calculation (1–5 scale) with percentage display
+- CSV and PDF report card export
+- Grade distribution statistics for all roles
+- Inline grade editing with cancel/revert support
 
 **Jenkins pipeline stages:**
 1. **Checkout** - clone from GitHub main branch
@@ -169,8 +182,6 @@ Completed the core feature set, established the Jenkins CI/CD pipeline, and expa
 5. **Coverage** - JaCoCo report generation and HTML publishing
 
 **Code coverage target:** ≥ 80% instruction coverage via JaCoCo
-
-Additional deliverables: user authentication (jBCrypt), role-based navigation, weighted grade calculation, CSV/PDF export, local Docker image built and tested.
 
 🔗 [Sprint 3 Planning Report](Documents/Sprint_Reports/Sprint3/Sprint_3_Planning_Report.md)
 🔗 [Sprint 3 Review Report](Documents/Sprint_Reports/Sprint3/Sprint_3_Review_Report.md)
@@ -211,12 +222,12 @@ Implemented full multilingual UI support using Java ResourceBundle.
 
 **Supported UI languages:**
 
-| Code | Language | Contributor | Notes |
-|------|----------|-------------|-------|
-| `en_US` | English | - | Default locale |
-| `ru_RU` | Russian | Maria Kuznetsova | Cyrillic character support |
-| `tr_TR` | Turkish | Bayram Erdogan | Special character support |
-| `ar_SA` | Arabic | Olena Petrova | Full RTL layout support |
+| Code | Language | Notes |
+|------|----------|-------|
+| `en_US` | English | Default locale |
+| `ru_RU` | Russian | Cyrillic character support |
+| `tr_TR` | Turkish | Special character support |
+| `ar_SA` | Arabic | Full RTL layout support |
 
 **Localization approach:**
 - All static UI text externalized to `.properties` resource files per locale
