@@ -83,7 +83,7 @@ The estimated team capacity for Sprint 5 is:
 
 ### Assumptions and Risks
 
-- All localized string tables and encoding issues (such as Unicode escape sequences for Arabic and Japanese) will be handled properly across environment setups.
+- All localized string tables and encoding issues (such as Unicode escape sequences for Arabic) will be handled properly across environment setups.
 - JavaFX scene root nodes can seamlessly toggle orientation between LTR and RTL without visual breaking.
 - ResourceBundle properties files will be accessible both in IDE execution and packaged application deployments.
 
@@ -95,7 +95,7 @@ A task will be considered **Done** when:
 
 - [ ] Static UI strings are fully externalized into `.properties` resource files.
 - [ ] The `ComboBox` language selector updates the active locale and re-renders the UI instantly.
-- [ ] Non-Latin character sets (Russian Cyrillic, Turkish special characters, Japanese, Arabic script) display correctly.
+- [ ] Non-Latin character sets (Russian Cyrillic, Turkish special characters, Arabic script) display correctly.
 - [ ] RTL node orientation applies automatically when the Arabic locale is selected.
 - [ ] Unit tests for localization bundles pass successfully.
 - [ ] Implementation has been committed and pushed to GitHub.
