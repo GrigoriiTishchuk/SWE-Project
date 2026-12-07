@@ -20,7 +20,24 @@ EduJournal is a Java desktop application for managing student academic records. 
 
 ---
 
+## Multilingual Support
+
+- Four supported languages: English (en_US), Russian (ru_RU), Turkish (tr_TR), Arabic (ar_SA)
+- In-header language selector (ComboBox) — switches locale without restarting the application
+- RTL layout applied automatically for Arabic via JavaFX `NodeOrientation.RIGHT_TO_LEFT`
+- Dynamic switching updates all labels, tables, buttons, and messages in real time
+- Selected language is persisted per user in the database — restored automatically on next login
+- Assessment type names and role labels are localized from the database (`assessment_type_translation`, `role_translation` tables) with English fallback
+
+---
+
 ## Administrator Features
+
+### Dashboard
+- Summary statistics: total students, teachers, courses, and groups
+- Grade distribution card showing breakdown across all courses
+- Quick action panel with buttons: Add Student, Add Teacher, Add Course, Add Group, View Students, View Teachers, View Courses, View Groups
+- Search box that filters the quick action buttons in real time
 
 ### User Management
 - Add, edit, and delete student and teacher accounts
@@ -35,27 +52,30 @@ EduJournal is a Java desktop application for managing student academic records. 
 - Create courses with name, code, teacher, academic group, and start/end dates
 - View all courses with search and filter
 
-### Reports & Dashboard
-- Admin dashboard shows total counts: students, teachers, courses, groups
+### Reports
 - View individual student report cards from the student list
 
 ---
 
 ## Teacher Features
 
+### Dashboard
+- Displays the number of active courses assigned to the teacher
+- Grade distribution statistics card
+- Quick action panel with buttons: Add Assessment, View Courses, Add Grade, View Profile, Generate Course Report
+- Search box that filters the quick action buttons in real time
+
 ### Gradebook
 - View assigned courses and student lists
+- Filter students by academic group
 - Add assessments per course (assignments, exams, projects, with weights)
-- Enter and update grades per student per assessment
-- Automatic weighted grade calculation (1–5 scale)
+- Enter and update grades per student per assessment via inline editing; cancel reverts unsaved changes
+- Automatic weighted grade calculation (1–5 scale) displayed with percentage (e.g. `5 (95.5%)`)
 - View final grade per course per student
 
 ### Reports
-- View per-course grade tables
 - Export gradebook to CSV or PDF
-
-### Dashboard
-- Displays the number of active courses assigned to the teacher
+- Generate per-course report (includes group information)
 
 ---
 
@@ -63,11 +83,19 @@ EduJournal is a Java desktop application for managing student academic records. 
 
 ### Dashboard
 - Shows enrolled courses, total credits, and average grade across all courses
+- Grade distribution card showing personal grade breakdown
 
 ### Report Card
 - Per-course table showing all assessments and entered grades
 - Final grade column computed automatically from assessment weights
 - Average grade shown across all enrolled courses
+
+---
+
+## User Profile
+
+- All roles can view and edit their own profile (name, email, password)
+- Profile page accessible from the navigation header
 
 ---
 

@@ -159,16 +159,15 @@ public class AdminE2ETest extends ApplicationTest {
     void adminCanCreateStudent() {
         sleep(1200);
 
-        TextField username = lookup(".text-field").queryAs(TextField.class);
-        PasswordField password = lookup(".password-field").queryAs(PasswordField.class);
+        clickOn(".text-field");
+        write("admin");
 
-        interact(() -> {
-            username.setText("admin");
-            password.setText("demo_password");
-        });
+        clickOn(".password-field");
+        write("demo_password");
 
         clickOn("Sign in");
         sleep(1200);
+        waitForFxEvents();
 
         clickOn("Add student");
         sleep(700);
