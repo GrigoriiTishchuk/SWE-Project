@@ -111,11 +111,11 @@ Team communication was conducted via Discord and onsite at the university. Membe
 ## 7. Team Contributions
 
 | Team Member Name | Assigned Tasks | Time Spent (hrs) | In-class tasks |
-|:---|:---|:---:|:---:|
-| **Maria Kuznetsova** *(Scrum Master)* | README finalization, feature and API documentation updates, sprint report consistency review, sprint 8 reports | | Submitted |
-| **Bayram Erdogan** | Final testing verification | | Submitted |
-| **Grigorii Tishchuk** | CI/CD pipeline verification, Docker image check | | Submitted |
-| **Olena Petrova** | Documentation review, repository cleanup | | Submitted |
+|:---|:---|:----------------:|:---:|
+| **Maria Kuznetsova** *(Scrum Master)* | README finalization, feature and API documentation updates, sprint report consistency review, sprint 8 reports |       15h        | Submitted |
+| **Bayram Erdogan** | Final testing verification |        5h        | Submitted |
+| **Grigorii Tishchuk** | CI/CD pipeline verification, Docker image check |        5h        | Submitted |
+| **Olena Petrova** | Documentation review, repository cleanup |        8h        | Submitted |
 
 ---
 
