@@ -163,6 +163,7 @@ public class StudentReportController {
     private ScrollPane createCourseTable(List<StudentReportDTO> records, Integer courseId) {
         TableView<List<String>> table = new TableView<>();
         table.setColumnResizePolicy(TableView.UNCONSTRAINED_RESIZE_POLICY);
+        table.getStylesheets().add(StudentReportController.class.getResource("/css/table.css").toExternalForm());
 
         TableColumn<List<String>, String> labelColumn =
                 new TableColumn<>(LocalizationManager.get("assessment"));
@@ -217,8 +218,8 @@ public class StudentReportController {
         table.setItems(FXCollections.observableArrayList(List.of(scoreRow)));
 
         table.setFixedCellSize(30);
-        table.setPrefHeight(62);
-        table.setMaxHeight(62);
+        table.setPrefHeight(70);
+        table.setMaxHeight(70);
         table.setSelectionModel(null);
 
         ScrollPane scrollPane = new ScrollPane(table);
