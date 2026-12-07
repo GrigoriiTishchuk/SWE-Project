@@ -246,18 +246,17 @@
 
                                                 <arg value="LoginPerformanceTest"/>
                                                 <arg value="-wi"/>
-                                                <arg value="2"/>
+                                                <arg value="5"/>
                                                 <arg value="-i"/>
-                                                <arg value="3"/>
+                                                <arg value="10"/>
                                                 <arg value="-f"/>
-                                                <arg value="1"/>
+                                                <arg value="2"/>
                                                 <arg value="-rf"/>
                                                 <arg value="text"/>
                                                 <arg value="-rff"/>
                                                 <arg value="${project.basedir}/performance-results/login-performance.txt"/>
 
                                             </java>
-
 
                                             <java
                                                     classname="org.openjdk.jmh.Main"
@@ -272,11 +271,11 @@
 
                                                 <arg value="TeacherListPerformanceTest"/>
                                                 <arg value="-wi"/>
-                                                <arg value="2"/>
+                                                <arg value="5"/>
                                                 <arg value="-i"/>
-                                                <arg value="3"/>
+                                                <arg value="10"/>
                                                 <arg value="-f"/>
-                                                <arg value="1"/>
+                                                <arg value="2"/>
                                                 <arg value="-rf"/>
                                                 <arg value="text"/>
                                                 <arg value="-rff"/>
@@ -297,11 +296,11 @@
 
                                                 <arg value="StudentListPerformanceTest"/>
                                                 <arg value="-wi"/>
-                                                <arg value="2"/>
+                                                <arg value="5"/>
                                                 <arg value="-i"/>
-                                                <arg value="3"/>
+                                                <arg value="10"/>
                                                 <arg value="-f"/>
-                                                <arg value="1"/>
+                                                <arg value="2"/>
                                                 <arg value="-rf"/>
                                                 <arg value="text"/>
                                                 <arg value="-rff"/>
@@ -322,11 +321,11 @@
 
                                                 <arg value="CourseAdditionPerformanceTest"/>
                                                 <arg value="-wi"/>
-                                                <arg value="2"/>
+                                                <arg value="5"/>
                                                 <arg value="-i"/>
-                                                <arg value="3"/>
+                                                <arg value="10"/>
                                                 <arg value="-f"/>
-                                                <arg value="1"/>
+                                                <arg value="2"/>
                                                 <arg value="-rf"/>
                                                 <arg value="text"/>
                                                 <arg value="-rff"/>
@@ -347,11 +346,11 @@
 
                                                 <arg value="AssessmentsAdditionPerformanceTest"/>
                                                 <arg value="-wi"/>
-                                                <arg value="2"/>
+                                                <arg value="5"/>
                                                 <arg value="-i"/>
-                                                <arg value="3"/>
+                                                <arg value="10"/>
                                                 <arg value="-f"/>
-                                                <arg value="1"/>
+                                                <arg value="2"/>
                                                 <arg value="-rf"/>
                                                 <arg value="text"/>
                                                 <arg value="-rff"/>
@@ -372,11 +371,11 @@
 
                                                 <arg value="GradesAdditionPerformanceTest"/>
                                                 <arg value="-wi"/>
-                                                <arg value="2"/>
+                                                <arg value="5"/>
                                                 <arg value="-i"/>
-                                                <arg value="3"/>
+                                                <arg value="10"/>
                                                 <arg value="-f"/>
-                                                <arg value="1"/>
+                                                <arg value="2"/>
                                                 <arg value="-rf"/>
                                                 <arg value="text"/>
                                                 <arg value="-rff"/>
@@ -397,11 +396,11 @@
 
                                                 <arg value="StudentDataPerformanceTest"/>
                                                 <arg value="-wi"/>
-                                                <arg value="2"/>
+                                                <arg value="5"/>
                                                 <arg value="-i"/>
-                                                <arg value="3"/>
+                                                <arg value="10"/>
                                                 <arg value="-f"/>
-                                                <arg value="1"/>
+                                                <arg value="2"/>
                                                 <arg value="-rf"/>
                                                 <arg value="text"/>
                                                 <arg value="-rff"/>

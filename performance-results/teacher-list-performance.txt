@@ -1,2 +1,2 @@
-Benchmark                               Mode  Cnt  Score   Error  Units
-TeacherListPerformanceTest.teacherList  avgt    3  0,082 ± 0,003  ms/op
+Benchmark                               Mode  Cnt  Score    Error  Units
+TeacherListPerformanceTest.teacherList  avgt   20  0,083 ±  0,001  ms/op

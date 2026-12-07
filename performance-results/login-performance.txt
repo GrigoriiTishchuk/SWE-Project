@@ -1,4 +1,4 @@
 Benchmark                          Mode  Cnt   Score   Error  Units
-LoginPerformanceTest.adminLogin    avgt    3  54,472 ± 1,291  ms/op
-LoginPerformanceTest.studentLogin  avgt    3  54,982 ± 3,435  ms/op
-LoginPerformanceTest.teacherLogin  avgt    3  55,233 ± 5,451  ms/op
+LoginPerformanceTest.adminLogin    avgt   20  54,982 ± 0,481  ms/op
+LoginPerformanceTest.studentLogin  avgt   20  55,465 ± 0,494  ms/op
+LoginPerformanceTest.teacherLogin  avgt   20  56,232 ± 0,688  ms/op

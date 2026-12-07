@@ -1,2 +1,2 @@
 Benchmark                                         Mode  Cnt  Score   Error  Units
-AssessmentsAdditionPerformanceTest.addAssessment  avgt    3  0,137 ± 0,080  ms/op
+AssessmentsAdditionPerformanceTest.addAssessment  avgt   20  0,140 ± 0,002  ms/op

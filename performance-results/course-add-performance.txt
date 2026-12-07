@@ -1,2 +1,2 @@
 Benchmark                                Mode  Cnt  Score   Error  Units
-CourseAdditionPerformanceTest.addCourse  avgt    3  0,837 ± 0,109  ms/op
+CourseAdditionPerformanceTest.addCourse  avgt   20  0,865 ± 0,015  ms/op
