@@ -217,16 +217,16 @@ public class StudentReportController {
         table.setItems(FXCollections.observableArrayList(List.of(scoreRow)));
 
         table.setFixedCellSize(30);
-        table.setPrefHeight(60);
-        table.setMaxHeight(60);
+        table.setPrefHeight(62);
+        table.setMaxHeight(62);
         table.setSelectionModel(null);
 
         ScrollPane scrollPane = new ScrollPane(table);
-        scrollPane.setFitToHeight(true);
+        scrollPane.setFitToHeight(false);
         scrollPane.setFitToWidth(false);
 
         scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
-        scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+        scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
 
         return scrollPane;
     }
