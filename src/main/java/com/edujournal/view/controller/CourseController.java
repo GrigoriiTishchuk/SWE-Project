@@ -72,6 +72,8 @@ public class CourseController extends BaseController<CourseDTO> {
             editBtn.setVisible(false);
             deleteBtn.setVisible(false);
             viewBtn.setText(LocalizationManager.get("addAssessment"));
+            viewBtn.getStyleClass().remove("btn-secondary");
+            viewBtn.getStyleClass().add("btn-primary");
             viewBtn.setOnAction(e -> openAddAssessmentPage());
         }
     }
