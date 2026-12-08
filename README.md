@@ -15,7 +15,7 @@
 | **Target users** | Administrators, Teachers, Students |
 | **Main technologies** | Java 21, JavaFX 21, Hibernate 6, MariaDB, Jenkins, Docker, SonarQube |
 | **Duration** | 8 sprints × 2 weeks (Aug 2026 – Dec 2026) |
-| **Course** | Software Engineering Project TX00EY27-3012 |
+| **Courses** | Software Engineering Project 1 (Ohjelmistotuotantoprojekti 1) TX00EY27-3012 · Software Engineering Project 2 (Ohjelmistotuotantoprojekti 2) TX00EY30-3012 |
 | **Team** | Lucky7 - Bayram Erdogan, Grigorii Tishchuk, Olena Petrova, Maria Kuznetsova |
 
 ---
@@ -489,6 +489,7 @@ sonar-project.properties        → SonarQube analysis configuration
 | Olena Petrova | Developer / QA - SonarQube, code quality |
 | Maria Kuznetsova | Developer / Full-Stack - core logic, UI/UX, code review |
 
-**Course:** Software Engineering Project TX00EY27-3012  
+**Courses:** Software Engineering Project 1 (Ohjelmistotuotantoprojekti 1) TX00EY27-3012   
+Software Engineering Project 2 (Ohjelmistotuotantoprojekti 2) TX00EY30-3012  
 **Institution:** Metropolia University of Applied Sciences  
 **Academic Year:** 2026–2027
