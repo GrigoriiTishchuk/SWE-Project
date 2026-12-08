@@ -74,6 +74,7 @@ public class TopBar {
         studyingYear.getItems().addAll("2026/2027", "2025/2026", "2024/2025");
         studyingYear.setValue("2026/2027");
         studyingYear.setVisible(showYear);
+        studyingYear.getStyleClass().addAll("combo-btn", "combo-btn-primary");
         if (onYearChange != null) {
             studyingYear.valueProperty().addListener((obs, old, val) -> {
                 if (val != null) {
@@ -85,6 +86,7 @@ public class TopBar {
         ComboBox<String> languageSelector = new ComboBox<>();
         languageSelector.getItems().addAll("English", TURKISH, RUSSIAN, ARABIC);
         languageSelector.setValue(localeToLanguage(LocalizationManager.getCurrentLocale()));
+        languageSelector.getStyleClass().addAll("combo-btn", "combo-btn-primary");
         languageSelector.valueProperty().addListener((obs, old, val) -> {
             if (val == null) {
                 return;
@@ -136,6 +138,7 @@ public class TopBar {
         HBox topBar = new HBox(16, titleLabel, spacer, rightBox);
         topBar.setAlignment(Pos.CENTER_LEFT);
         topBar.setPadding(new Insets(0, 0, 8, 0));
+        topBar.getStylesheets().add(TopBar.class.getResource("/css/button.css").toExternalForm());
         return topBar;
     }
 }

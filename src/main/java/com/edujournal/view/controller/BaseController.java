@@ -97,6 +97,7 @@ public abstract class BaseController<T> extends BorderPane {
         searchField.setPrefWidth(250);
 
         Button clearButton = new Button(LocalizationManager.get("clear"));
+        clearButton.getStyleClass().add(BTN_PRIMARY);
 
         HBox filterBar = new HBox(10);
         filterBar.setPadding(new Insets(10, 0, 10, 0));

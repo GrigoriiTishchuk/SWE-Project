@@ -76,10 +76,11 @@ public class ExportUtil {
             doc.open();
 
             try {
-                Font titleFont = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 14);
+                BaseFont bf = loadUnicodeBaseFont();
+                Font titleFont = new Font(bf, 14, Font.BOLD);
                 doc.add(new Paragraph(title, titleFont));
                 if (subtitle != null && !subtitle.isBlank()) {
-                    Font subtitleFont = FontFactory.getFont(FontFactory.HELVETICA, 11);
+                    Font subtitleFont = new Font(bf, 11);
                     doc.add(new Paragraph(subtitle, subtitleFont));
                 }
                 doc.add(Chunk.NEWLINE);
@@ -87,7 +88,7 @@ public class ExportUtil {
                 PdfPTable pdfTable = new PdfPTable(headers.length);
                 pdfTable.setWidthPercentage(100);
 
-                Font headerFont = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 11, Font.NORMAL, Color.WHITE);
+                Font headerFont = new Font(bf, 11, Font.NORMAL, Color.WHITE);
                 for (String h : headers) {
                     PdfPCell cell = new PdfPCell(new Phrase(h, headerFont));
                     cell.setBackgroundColor(new Color(63, 131, 248));
@@ -95,7 +96,7 @@ public class ExportUtil {
                     pdfTable.addCell(cell);
                 }
 
-                Font cellFont = FontFactory.getFont(FontFactory.HELVETICA, 10);
+                Font cellFont = new Font(bf, 10);
                 boolean shade = false;
                 for (String[] row : rows) {
                     Color bg = shade ? new Color(243, 244, 246) : Color.WHITE;
@@ -117,6 +118,22 @@ public class ExportUtil {
         } catch (DocumentException | IOException ex) {
             new Alert(Alert.AlertType.ERROR, "Failed to save PDF: " + ex.getMessage()).showAndWait();
         }
+    }
+
+    private static BaseFont loadUnicodeBaseFont() throws DocumentException, IOException {
+        // Try system fonts that support Cyrillic/Unicode; fall back to built-in Helvetica
+        String[] candidates = {
+            "C:/Windows/Fonts/arial.ttf",
+            "C:/Windows/Fonts/times.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+        };
+        for (String path : candidates) {
+            if (new File(path).exists()) {
+                return BaseFont.createFont(path, BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
+            }
+        }
+        return BaseFont.createFont(BaseFont.HELVETICA, BaseFont.CP1252, BaseFont.NOT_EMBEDDED);
     }
 
     private static String csvRow(String[] fields) {

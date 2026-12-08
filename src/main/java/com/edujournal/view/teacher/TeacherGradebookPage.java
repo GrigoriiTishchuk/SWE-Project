@@ -78,6 +78,8 @@ public class TeacherGradebookPage extends BorderPane {
     private VBox buildContent() {
         VBox content = new VBox(16);
         content.setPadding(new Insets(24));
+        content.getStylesheets().add(TeacherGradebookPage.class.getResource("/css/table.css").toExternalForm());
+        content.getStylesheets().add(TeacherGradebookPage.class.getResource("/css/button.css").toExternalForm());
         content.getChildren().addAll(
                 TopBar.build(LocalizationManager.get("gradebook"), Role.TEACHER, false),
                 buildFilterRow(),
@@ -92,6 +94,7 @@ public class TeacherGradebookPage extends BorderPane {
         courseCombo = new ComboBox<>();
         courseCombo.setPromptText(LocalizationManager.get("chooseCourse"));
         courseCombo.setPrefWidth(220);
+        courseCombo.getStyleClass().addAll("combo-btn", "combo-btn-primary");
         Integer userId = UserSession.getInstance().getCurrentUser().getId();
         for (CourseDTO c : courseService.findByUserId(userId))
             courseCombo.getItems().add(c.getName());
@@ -99,6 +102,7 @@ public class TeacherGradebookPage extends BorderPane {
         groupCombo = new ComboBox<>();
         groupCombo.setPromptText(LocalizationManager.get("groups"));
         groupCombo.setPrefWidth(160);
+        groupCombo.getStyleClass().addAll("combo-btn", "combo-btn-primary");
         for (AcademicGroup g : new AcademicGroupService().findAll())
             groupCombo.getItems().add(g.getName());
 

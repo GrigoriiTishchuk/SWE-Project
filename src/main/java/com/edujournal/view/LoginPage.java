@@ -55,6 +55,8 @@ public class LoginPage extends StackPane {
         ComboBox<String> languageSelector = new ComboBox<>();
         languageSelector.getItems().addAll(ENGLISH, TURKISH, RUSSIAN, ARABIC);
         languageSelector.setValue(localeToLanguage(LocalizationManager.getCurrentLocale()));
+        languageSelector.getStyleClass().addAll("combo-btn", "combo-btn-blue");
+        languageSelector.getStylesheets().add(LoginPage.class.getResource("/css/button.css").toExternalForm());
         languageSelector.valueProperty().addListener((obs, old, val) -> {
             Locale locale = switch (val) {
                 case RUSSIAN -> new Locale("ru", "RU");
@@ -149,6 +151,7 @@ public class LoginPage extends StackPane {
         form.setPadding(new Insets(40, 40, 40, 70));
         form.setPrefWidth(400);
         form.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
+        form.getStylesheets().add(LoginPage.class.getResource("/css/button.css").toExternalForm());
         return form;
     }
 
