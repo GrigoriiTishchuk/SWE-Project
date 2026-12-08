@@ -1,6 +1,6 @@
 # EduJournal - Teacher's Gradebook and Report Card System
 
-[![Demo – click to watch](https://img.shields.io/badge/▶%20Watch%20Demo-blue?style=for-the-badge)](https://github.com/user-attachments/assets/76eb1713-3c7f-47b5-8c9c-df7d5a7a4d88)
+[![Demo – click to watch](https://img.shields.io/badge/▶%20Watch%20Demo-blue?style=for-the-badge)](https://github.com/user-attachments/assets/b260fe9f-2107-4b23-8744-ab71ecb2aaec)
 
 ---
 
